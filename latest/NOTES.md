@@ -1,9 +1,34 @@
-# ViceLarp 2.0.0-amd, build `5e9908ae`
+# ViceLarp 2.0.0-amd, build `030a6b39`
 
-**New install:** download `ViceLarp-5e9908ae.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-030a6b39.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### More shader and runtime fixes from the main larp project
+
+**Fixed**
+
+- Shader translation: two more console instruction forms are read (operandless VOP1, the VOP3 CMPX execution mask), a constant given to a 64-bit float is read as a double, and a value one lane wrote is no longer taken as the same for the whole wave.
+- A title id written as 0x... or with spaces is read right, a switch whose value is not text counts as off, and two larp processes no longer race on the same temporary file.
+- The shader translation changed again, so the first start after this update makes the game's shaders once more (one wait at the menu; if you had not started the last build yet, it is the only one).
+
+**Faster**
+
+- The shader translator sets up its decode work only where the program's flow reaches, so new shaders are made a little sooner.
+
+### FSR: ten fixes from a careful review
+
+**Fixed**
+
+- F10's FSR version rows now show what really runs when the launcher or a variable sets the version: "3.1" only when a 3.1 version was taken, else "Newest". Before, they could show your old menu choice while FSR 4 ran.
+- If FSR cannot be made in any version, F10 now says which version failed instead of repeating an older line.
+- A refused FSR 3.1 pick now tries the older versions first and only then the newest, so it no longer jumps straight to FSR 4.
+- The Ready check no longer offers the 90 MB FSR download to a card that is not a Radeon when FSR is not picked.
+- Getting AMD's FSR files: if moving them in fails halfway, every old file goes back, so no mix of two FSR sets is left behind.
+- The AMD FSR card stays visible after a card change while one of its choices is still set, so it can be put back to "F10 menu decides".
+- The 3x to 6x frame generation hint now says it applies when the generator is left automatic here and in F10.
+- FSR version words are read the same way everywhere: "FSR 3.1", "v3.1", latest and auto all work in the launcher's run list too.
 
 ### Shader and crash fixes from the main larp project
 
@@ -54,35 +79,12 @@
 - Fewer redraws while nothing moves (first start, the "copied" tick, the spinner, the update card), and the game folder is checked twice a second instead of every frame.
 - Toasts glide into place when one goes, and a glide that changes course carries on from where it is.
 
-### Updates from GitHub
-
-**New**
-
-- Updates from GitHub: at a start, once an hour at most, ViceLarp reads the newest build on github.com/XcCVc/ViceLarp-releases. A newer build is downloaded into the updates folder, checked by size and SHA-256, and offered here; nothing is installed without your click. Tools, Updates: "Check GitHub", a download button, and "New builds on GitHub" (check and download, check only, or off).
-
-**Better**
-
-- The zips on this PC are looked for on the Desktop and in the Larp folder's updates folder too, besides Downloads and the Larp folder; the card says where the newest one is.
-
-### Pick your Arabic font, and a Windows check
-
-**New**
-
-- Language, Game text: the four Arabic fonts as a list to pick from, each showing its own menu line and subtitle line, taken from the pack's own font picture. The one you pick writes its lines in from the right.
-- Speaker names on or off for Arabic subtitles: on the Language page and in F10 (Display, Language), where it changes at once.
-- Tools, Windows check: Game Mode, background recording and the power plan, each with what it does to the game and an Open button to its Windows Settings page. The launcher only reads them.
-- Play, Power plan: High performance while the game runs, then your own plan back, even if the launcher closed in between. Off by default and not measured on your PC; left alone on X3D Ryzens with two dies, whose V-Cache driver needs Balanced.
-
-**Better**
-
-- The ready checks say when Arabic is picked but its pack is missing (with the download), and when this larp.exe was built before Arabic game text.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `5e9908ae` | `ViceLarp-5e9908ae-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `5e9908ae` (CI) | `ViceLarp-5e9908ae-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `030a6b39` | `ViceLarp-030a6b39-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `030a6b39` (CI) | `ViceLarp-030a6b39-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -91,6 +93,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-5e9908ae.zip` SHA-256: `140b363d572e5f71ddac215b95968c787a4ae87bc0c70d513e3fd221bd4a8357`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-5e9908ae.zip -Algorithm SHA256`.
+`ViceLarp-030a6b39.zip` SHA-256: `35f532e3e1a157676eeae616fdf7b0920382ee0d037330710189be36c7c059d6`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-030a6b39.zip -Algorithm SHA256`.
 
