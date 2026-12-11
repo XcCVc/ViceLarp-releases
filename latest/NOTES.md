@@ -1,9 +1,22 @@
-# ViceLarp 2.0.0-amd, build `b85ad7f3`
+# ViceLarp 2.0.0-amd, build `5e9908ae`
 
-**New install:** download `ViceLarp-b85ad7f3.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-5e9908ae.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### Shader and crash fixes from the main larp project
+
+**Fixed**
+
+- Two shader translation fixes for the console's 64-lane wave reads: a lane number wraps at 64 as on the console, and a read of the first running lane with no lane running gives lane 0.
+- Crash fixes: title memory is freed only by the size it was allocated with, a DirectStorage read's range is checked before its buffer is made, the relaunch handle is closed, and closing a window ends the game only when it is the game's own window.
+- Because the shader translation changed, the first start after this update makes the game's shaders again: one longer wait at the menu, then starts are quick again.
+
+**Faster**
+
+- The pipeline catalogs are mapped from disk instead of copied at start.
+- The warm pipeline list is kept when only the audio reverb switch or the number of recording threads changes, so no recompile follows.
 
 ### FSR 4, checked and in your hands
 
@@ -16,7 +29,7 @@
 
 - The ready check reads AMD's FSR files: AMD's signed FidelityFX SDK 2.4.0 set (FSR 4.1.2 upscaling, frame generation 4.0.2) shows as checked, other files are named as such. "Get it" keeps the files that were there in a previous- folder beside them; nothing is deleted.
 - The Graphics page says which FSR ran last time: FSR 4 on an RX 9000, FSR 4 in its INT8 form on an RX 6000 or RX 7000, and, when FSR 3 ran on an RX 9000, whether it was picked or the driver needs an update.
-- With the next larp.exe build: an FSR version names its first parts (3.1 is 3.1.5, never 3.10), and when the version asked for cannot be made on the card, larp tries the other versions, newest first, instead of turning FSR off; F10 and play.log say which one it fell back to.
+- An FSR version names its first parts (3.1 is 3.1.5, never 3.10), and when the version asked for cannot be made on the card, larp tries the other versions, newest first, instead of turning FSR off; F10 and play.log say which one it fell back to.
 
 ### A steadier, smoother launcher
 
@@ -64,22 +77,12 @@
 
 - The ready checks say when Arabic is picked but its pack is missing (with the download), and when this larp.exe was built before Arabic game text.
 
-### Arabic in the game
-
-**New**
-
-- The game itself in Arabic: the story's subtitles, the menus and the phone, in one of four Arabic fonts. Language, Game text: pick Arabic and the launcher gets Tetn_5's Arabic pack (about 19 MB, every file checked by SHA-256). From the next start; game build 1.0.2.1. Also in F10 (Display, Language).
-
-**Better**
-
-- The Language page says which part is ViceLarp's menus and which is the game's own text.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `b85ad7f3` | `ViceLarp-b85ad7f3-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `b85ad7f3` (CI) | `ViceLarp-b85ad7f3-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `5e9908ae` | `ViceLarp-5e9908ae-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `5e9908ae` (CI) | `ViceLarp-5e9908ae-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -88,6 +91,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-b85ad7f3.zip` SHA-256: `d531d4eaa73569e951679028c5a2e549b29f620a288d65eb816ad5aebe6a228f`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-b85ad7f3.zip -Algorithm SHA256`.
+`ViceLarp-5e9908ae.zip` SHA-256: `140b363d572e5f71ddac215b95968c787a4ae87bc0c70d513e3fd221bd4a8357`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-5e9908ae.zip -Algorithm SHA256`.
 
