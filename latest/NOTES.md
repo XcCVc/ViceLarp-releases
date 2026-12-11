@@ -3,11 +3,6 @@
 **New install:** download `ViceLarp-b85ad7f3.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
-> **About `bin\larp.exe` here:** it is the last larp.exe built by CI, from commit `bfb53ab3`; the launcher, the docs
-> and this What's new are from `b85ad7f3`. The in-game side of the newer changes below (Arabic game text and speaker
-> names, and the upstream fixes merged since) comes with the next larp.exe build. The launcher says so where it
-> matters (Language page, ready checks).
-
 ## What's new
 
 ### FSR 4, checked and in your hands
@@ -84,7 +79,7 @@
 | In the zip | Built from | Source here |
 |---|---|---|
 | `ViceLarp.exe`, docs | ViceLarp `b85ad7f3` | `ViceLarp-b85ad7f3-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `bfb53ab3` (CI) | `ViceLarp-bfb53ab3-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `b85ad7f3` (CI) | `ViceLarp-b85ad7f3-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -93,6 +88,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-b85ad7f3.zip` SHA-256: `5fe2e4edfd28e97fe8faade49a202db28ecd263367ede5e19fb6d549750c7bf4`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+`ViceLarp-b85ad7f3.zip` SHA-256: `d531d4eaa73569e951679028c5a2e549b29f620a288d65eb816ad5aebe6a228f`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
 is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-b85ad7f3.zip -Algorithm SHA256`.
 
