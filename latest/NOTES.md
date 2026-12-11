@@ -1,14 +1,27 @@
-# ViceLarp 2.0.0-amd, build `771d7de9`
+# ViceLarp 2.0.0-amd, build `0a1cb97c`
 
-**New install:** download `ViceLarp-771d7de9.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-0a1cb97c.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 > **About `bin\larp.exe` here:** it is the last larp.exe built by CI, from commit `bfb53ab3`; the launcher, the docs
-> and this What's new are from `771d7de9`. The in-game side of the newer changes below (Arabic game text and speaker
+> and this What's new are from `0a1cb97c`. The in-game side of the newer changes below (Arabic game text and speaker
 > names, and the upstream fixes merged since) comes with the next larp.exe build. The launcher says so where it
 > matters (Language page, ready checks).
 
 ## What's new
+
+### FSR 4, checked and in your hands
+
+**New**
+
+- Graphics page, on a Radeon card: an AMD FSR card with the FSR upscaler version (newest, or FSR 3.1), the frame generation version, AMD's frame pacing and frame generation on async compute. Each stays with the F10 menu until you pick it here.
+- Frame generation 5x and 6x, and DittoSR as a frame generator. FSR generates 2x; for 3x to 6x the page points you to MVFG.
+
+**Better**
+
+- The ready check reads AMD's FSR files: AMD's signed FidelityFX SDK 2.4.0 set (FSR 4.1.2 upscaling, frame generation 4.0.2) shows as checked, other files are named as such. "Get it" keeps the files that were there in a previous- folder beside them; nothing is deleted.
+- The Graphics page says which FSR ran last time: FSR 4 on an RX 9000, FSR 4 in its INT8 form on an RX 6000 or RX 7000, and, when FSR 3 ran on an RX 9000, whether it was picked or the driver needs an update.
+- With the next larp.exe build: an FSR version names its first parts (3.1 is 3.1.5, never 3.10), and when the version asked for cannot be made on the card, larp tries the other versions, newest first, instead of turning FSR off; F10 and play.log say which one it fell back to.
 
 ### A steadier, smoother launcher
 
@@ -66,26 +79,11 @@
 
 - The Language page says which part is ViceLarp's menus and which is the game's own text.
 
-### New look
-
-**New**
-
-- A new logo: a white and neon V over a synthwave sunset, palms and a grid, on the exe, the taskbar, the top bar and this card. Drawn by the launcher itself, sharp at every size.
-- The launcher moves with you: a page slides in from the side of the tab you pick while the underline stretches across to it, copy buttons say "Copied" in place, and the play bar's lamp sends out a ring when the game starts, runs or ends. The logo and name come in once as it opens. Reduce motion (Tools) turns all of it off.
-
-**Better**
-
-- Section numbers and labels that said nothing are gone, and the launcher's words call it ViceLarp, not V2.
-
-**Fixed**
-
-- After an update replaced ViceLarp.exe, tidying up listed the old copy twice.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `771d7de9` | `ViceLarp-771d7de9-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `0a1cb97c` | `ViceLarp-0a1cb97c-source.tar.gz` |
 | `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `bfb53ab3` (CI) | `ViceLarp-bfb53ab3-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
@@ -95,6 +93,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-771d7de9.zip` SHA-256: `d21c1ea17567764d4915e6744b4dfaf4f8826aaa50322555e22c19da27cdf80b`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-771d7de9.zip -Algorithm SHA256`.
+`ViceLarp-0a1cb97c.zip` SHA-256: `c55a7031be74ce727e20da661697269128160d49102cd914a222c32d558e63f3`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-0a1cb97c.zip -Algorithm SHA256`.
 

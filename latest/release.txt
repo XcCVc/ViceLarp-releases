@@ -1,3 +1,3 @@
-tag=vicelarp-771d7de9
-zip=ViceLarp-771d7de9.zip
-size=28556557
+tag=vicelarp-0a1cb97c
+zip=ViceLarp-0a1cb97c.zip
+size=28574553
