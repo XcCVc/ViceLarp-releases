@@ -1,10 +1,10 @@
-# ViceLarp 2.0.0-amd, build `0a1cb97c`
+# ViceLarp 2.0.0-amd, build `b85ad7f3`
 
-**New install:** download `ViceLarp-0a1cb97c.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-b85ad7f3.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 > **About `bin\larp.exe` here:** it is the last larp.exe built by CI, from commit `bfb53ab3`; the launcher, the docs
-> and this What's new are from `0a1cb97c`. The in-game side of the newer changes below (Arabic game text and speaker
+> and this What's new are from `b85ad7f3`. The in-game side of the newer changes below (Arabic game text and speaker
 > names, and the upstream fixes merged since) comes with the next larp.exe build. The launcher says so where it
 > matters (Language page, ready checks).
 
@@ -83,7 +83,7 @@
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `0a1cb97c` | `ViceLarp-0a1cb97c-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `b85ad7f3` | `ViceLarp-b85ad7f3-source.tar.gz` |
 | `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `bfb53ab3` (CI) | `ViceLarp-bfb53ab3-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
@@ -93,6 +93,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-0a1cb97c.zip` SHA-256: `c55a7031be74ce727e20da661697269128160d49102cd914a222c32d558e63f3`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-0a1cb97c.zip -Algorithm SHA256`.
+`ViceLarp-b85ad7f3.zip` SHA-256: `5fe2e4edfd28e97fe8faade49a202db28ecd263367ede5e19fb6d549750c7bf4`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-b85ad7f3.zip -Algorithm SHA256`.
 
