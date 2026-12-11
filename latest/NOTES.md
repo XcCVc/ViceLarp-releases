@@ -1,14 +1,37 @@
-# ViceLarp 2.0.0-amd, build `10858321`
+# ViceLarp 2.0.0-amd, build `771d7de9`
 
-**New install:** download `ViceLarp-10858321.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-771d7de9.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 > **About `bin\larp.exe` here:** it is the last larp.exe built by CI, from commit `bfb53ab3`; the launcher, the docs
-> and this What's new are from `10858321`. The in-game side of the newer changes below (Arabic game text and speaker
+> and this What's new are from `771d7de9`. The in-game side of the newer changes below (Arabic game text and speaker
 > names, and the upstream fixes merged since) comes with the next larp.exe build. The launcher says so where it
 > matters (Language page, ready checks).
 
 ## What's new
+
+### A steadier, smoother launcher
+
+**Fixed**
+
+- An update that could not put every old file back keeps them, says so, and holds the next update until it is sorted; files it had to move aside are cleared away after that.
+- The update card says where the new zip is (GitHub, Downloads, Desktop, the Larp folder), and nothing is downloaded from GitHub when a newer zip is already on this PC.
+- Tools, mod switches and profiles wait while an update installs.
+- Backups: a start with the saves unchanged adds no copy, and the backup just made is never the one cleared away, even after a clock change.
+- Bringing a save in keeps a file it would replace, renamed ".before-bring-in".
+- Mods: when a mod is both on and off in the folder, the list shows the copy that loads, and switching it never writes over the other file.
+- Profiles saved by Notepad load; a profiles file that cannot be read is left as it is, never written over.
+- Share card: saving never writes over an earlier picture.
+- Discord status: "Invalid Client ID" is shown in Discord's words, a turned-down ID is not asked again every 30 seconds, and the status shows as soon as the next game starts.
+- The phone map and resume switches flipped while the game is starting stay as you set them.
+- Escape no longer closes a card while you type in a text box.
+- Play waits while older shaders are still being imported or cleared, and pressing it twice keeps one note on screen, not two.
+
+**Faster**
+
+- The save timeline is read on its own thread: no pause on the Tools page.
+- Fewer redraws while nothing moves (first start, the "copied" tick, the spinner, the update card), and the game folder is checked twice a second instead of every frame.
+- Toasts glide into place when one goes, and a glide that changes course carries on from where it is.
 
 ### Updates from GitHub
 
@@ -58,42 +81,11 @@
 
 - After an update replaced ViceLarp.exe, tidying up listed the old copy twice.
 
-### ViceLarp
-
-**New**
-
-- The launcher is ViceLarp now: its own name and an icon on the exe, the taskbar and your shortcuts. Your settings come with it; an old LarpCity.exe beside it becomes LarpCity.exe.old.
-- Updates in one click: put a newer ViceLarp zip in Downloads and this card offers it (or Tools -> Updates). Every file is checked first, swapped only while the game is closed and all put back if one cannot be; then ViceLarp restarts. Your saves, settings and shaders are never touched.
-- This card: what changed, the first time a new build starts.
-- Autopilot: after a crash or a slow run it names the likely cause and the known fix. It asks first, and Undo puts everything back.
-- Shaders card: prepare the shaders before you play, and bring in older caches so less is compiled again. Only when you ask.
-- Photo mode and a benchmark run (GG Extras on F9), share cards for runs and benchmarks, and Discord status.
-- Phone map: your phone on the same Wi-Fi becomes the map and sends waypoints. Quick Resume Lite puts you back where you left off. Both off until you turn them on.
-- Mods page: a library of 100+ mods from GitHub with Tested and Not tested signs, Meritline and nocrashcam as tested mods, and mod profiles (Vanilla, Chaos, Cinematic, Speedrun, your own).
-- Potato mode for 4 GB cards and few-core processors (off; two clicks to turn on), and a Potato preset in F10. Ultra+ in F10, and the launcher says which FSR version ran.
-- Hold my frame rate (experimental, off by default).
-- Arabic for ViceLarp's own text, and 15 fonts for the game's text.
-- A save timeline: a backup after every new save, one-click restore.
-
-**Fixed**
-
-- Play never waits on the shader check: it gives up after 20 s, Skip is always there, and "Ready" shows only when the pipelines were written.
-- launcher.ini and settings.ini are written whole, so a crash or a power cut can no longer leave half a file.
-- Esc that closes a menu no longer ends a benchmark run, and two photos taken in the same second both stay.
-- Hold my frame rate rests longer after giving up again and again, and waits for the game's first frame before judging it.
-- Backups, restores and presets keep your settings safe; copying under Wine reads sizes correctly.
-- Autopilot never undoes Potato mode, counts compile workers by your PC's memory as the game does, skips a texture change F10 already made, and says plainly where the cache is when an Undo cannot finish.
-- Phone map: a slow or stuck device on your Wi-Fi can no longer lock your phone out, two quick taps never mix into one, it picks your Wi-Fi or cable address over a VPN's and follows it when it changes, and Quick Resume only sets a weather the game has.
-
-**Faster**
-
-- ViceLarp starts without asking GitHub anything; the mod library asks only when you open its page.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `10858321` | `ViceLarp-10858321-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `771d7de9` | `ViceLarp-771d7de9-source.tar.gz` |
 | `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `bfb53ab3` (CI) | `ViceLarp-bfb53ab3-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
@@ -103,6 +95,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-10858321.zip` SHA-256: `a3da7ae0e80ae5180fb2e39d96debd6b64b3e5f28bb3a0a21db69ccfbf136617`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-10858321.zip -Algorithm SHA256`.
+`ViceLarp-771d7de9.zip` SHA-256: `d21c1ea17567764d4915e6744b4dfaf4f8826aaa50322555e22c19da27cdf80b`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-771d7de9.zip -Algorithm SHA256`.
 
