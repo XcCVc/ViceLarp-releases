@@ -1,9 +1,49 @@
-# ViceLarp 2.0.0-amd, build `030a6b39`
+# ViceLarp 2.0.0-amd, build `ef5bbe41`
 
-**New install:** download `ViceLarp-030a6b39.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-ef5bbe41.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### Signs on every option, mods on trial, freezes on record
+
+**New**
+
+- Every option carries a sign for this PC: Highly recommended, Recommended, Depends, Optional or Not important. Click a sign for why, what it costs and a drawn example.
+- Mods rows show the GitHub page, the last update and a warning where one applies. A new mod installs on trial: a checkpoint is taken first, and a crash on the next run takes the mod out again.
+- Freezes are written to logs\freezes.txt with what ran around each long frame, and the Runs page groups the causes.
+- A short welcome as the window opens. Reduce motion turns it off.
+
+**Better**
+
+- Frame generation says what really runs: FSR makes 2x; MVFG makes up to 6x. The Play line shows cap x multiplier.
+- What you change in F10 while playing shows in the launcher afterwards.
+- The mark is redrawn for small sizes.
+
+### WASD driving comes back
+
+**Fixed**
+
+- Vehicles drive with W / S again. Older versions could switch keyboard driving off on their own (in a key layout they read as Custom, or with one press of Space on its row in F10) and it stayed off, so only the mouse buttons drove. It is on again unless you use Modern PC or switch it off yourself, and resetting the controls brings it back.
+- W / S keep gas and brake when the game reports the weapon wheel as open while you hold no wheel key.
+- A diagonal mouse movement is no longer split over two frames.
+
+**Better**
+
+- F10 > Controls > Keyboard driving says what W / S do right now, and F5 shows the same line when you press it.
+
+### Skip missions, and controls that stay yours
+
+**New**
+
+- Mission Skipper, an addon for Kerosene: F3 > Addons > Mission Skipper marks a story mission on offer as completed and moves the story on. Your saves are copied and checked before every skip, and Restore-Mission-Skip-Backup.cmd puts a copy back. A mission already running has to be quit first. Add it on the Mods page. It is new and has not been played with yet.
+- F10 > Controls has a Map row, so the map can have its own key.
+- A ready key layout where R reloads, E interacts and the left mouse button punches when unarmed: docs/controls.r-reload.ini in the source.
+
+**Fixed**
+
+- Driving with WASD and the aircraft keys no longer stay off after one stray press of F5: its on-foot keys end when you leave the vehicle.
+- Your own key layout is kept when you try a controls preset or reset the controls; the Custom profile brings it back. Before, it was lost.
 
 ### More shader and runtime fixes from the main larp project
 
@@ -30,61 +70,12 @@
 - The 3x to 6x frame generation hint now says it applies when the generator is left automatic here and in F10.
 - FSR version words are read the same way everywhere: "FSR 3.1", "v3.1", latest and auto all work in the launcher's run list too.
 
-### Shader and crash fixes from the main larp project
-
-**Fixed**
-
-- Two shader translation fixes for the console's 64-lane wave reads: a lane number wraps at 64 as on the console, and a read of the first running lane with no lane running gives lane 0.
-- Crash fixes: title memory is freed only by the size it was allocated with, a DirectStorage read's range is checked before its buffer is made, the relaunch handle is closed, and closing a window ends the game only when it is the game's own window.
-- Because the shader translation changed, the first start after this update makes the game's shaders again: one longer wait at the menu, then starts are quick again.
-
-**Faster**
-
-- The pipeline catalogs are mapped from disk instead of copied at start.
-- The warm pipeline list is kept when only the audio reverb switch or the number of recording threads changes, so no recompile follows.
-
-### FSR 4, checked and in your hands
-
-**New**
-
-- Graphics page, on a Radeon card: an AMD FSR card with the FSR upscaler version (newest, or FSR 3.1), the frame generation version, AMD's frame pacing and frame generation on async compute. Each stays with the F10 menu until you pick it here.
-- Frame generation 5x and 6x, and DittoSR as a frame generator. FSR generates 2x; for 3x to 6x the page points you to MVFG.
-
-**Better**
-
-- The ready check reads AMD's FSR files: AMD's signed FidelityFX SDK 2.4.0 set (FSR 4.1.2 upscaling, frame generation 4.0.2) shows as checked, other files are named as such. "Get it" keeps the files that were there in a previous- folder beside them; nothing is deleted.
-- The Graphics page says which FSR ran last time: FSR 4 on an RX 9000, FSR 4 in its INT8 form on an RX 6000 or RX 7000, and, when FSR 3 ran on an RX 9000, whether it was picked or the driver needs an update.
-- An FSR version names its first parts (3.1 is 3.1.5, never 3.10), and when the version asked for cannot be made on the card, larp tries the other versions, newest first, instead of turning FSR off; F10 and play.log say which one it fell back to.
-
-### A steadier, smoother launcher
-
-**Fixed**
-
-- An update that could not put every old file back keeps them, says so, and holds the next update until it is sorted; files it had to move aside are cleared away after that.
-- The update card says where the new zip is (GitHub, Downloads, Desktop, the Larp folder), and nothing is downloaded from GitHub when a newer zip is already on this PC.
-- Tools, mod switches and profiles wait while an update installs.
-- Backups: a start with the saves unchanged adds no copy, and the backup just made is never the one cleared away, even after a clock change.
-- Bringing a save in keeps a file it would replace, renamed ".before-bring-in".
-- Mods: when a mod is both on and off in the folder, the list shows the copy that loads, and switching it never writes over the other file.
-- Profiles saved by Notepad load; a profiles file that cannot be read is left as it is, never written over.
-- Share card: saving never writes over an earlier picture.
-- Discord status: "Invalid Client ID" is shown in Discord's words, a turned-down ID is not asked again every 30 seconds, and the status shows as soon as the next game starts.
-- The phone map and resume switches flipped while the game is starting stay as you set them.
-- Escape no longer closes a card while you type in a text box.
-- Play waits while older shaders are still being imported or cleared, and pressing it twice keeps one note on screen, not two.
-
-**Faster**
-
-- The save timeline is read on its own thread: no pause on the Tools page.
-- Fewer redraws while nothing moves (first start, the "copied" tick, the spinner, the update card), and the game folder is checked twice a second instead of every frame.
-- Toasts glide into place when one goes, and a glide that changes course carries on from where it is.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `030a6b39` | `ViceLarp-030a6b39-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `030a6b39` (CI) | `ViceLarp-030a6b39-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `ef5bbe41` | `ViceLarp-ef5bbe41-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `ef5bbe41` (CI) | `ViceLarp-ef5bbe41-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -93,6 +84,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-030a6b39.zip` SHA-256: `35f532e3e1a157676eeae616fdf7b0920382ee0d037330710189be36c7c059d6`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-030a6b39.zip -Algorithm SHA256`.
+`ViceLarp-ef5bbe41.zip` SHA-256: `91d2a6f250fcf3656ba85aa4045c6430e435abc57601fcbf82d8a5fa4b027fc7`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-ef5bbe41.zip -Algorithm SHA256`.
 
