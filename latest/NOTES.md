@@ -1,9 +1,27 @@
-# ViceLarp 2.0.0-amd, build `ef5bbe41`
+# ViceLarp 2.0.0-amd, build `ac4198e0`
 
-**New install:** download `ViceLarp-ef5bbe41.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-ac4198e0.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### New GG menus, mods from inside the game, aim assist
+
+**New**
+
+- GG Mod (F9) and GG Engine (F11) are a side panel now, in the launcher's look, so the game stays in view. Full page names, more rows.
+- F9 > Mods: turn a mod on or off, or add one from the extras folder, while you play. The change happens at the next start.
+- F9 > Weapons: aim assist for mouse and keyboard (slowdown near a target, soft pull). Off unless you turn it on.
+- F9 > Realism: recoil, weapon sway, health regeneration, harder falls, damage affects driving. All off unless you turn them on.
+
+**Fixed**
+
+- A mouse button whose release was lost no longer stays held.
+- A replacement pipeline the driver refused is made again.
+
+**Better**
+
+- The 5-second log line says how many pipelines were made in play and how long draws waited for them.
 
 ### Signs on every option, mods on trial, freezes on record
 
@@ -57,25 +75,12 @@
 
 - The shader translator sets up its decode work only where the program's flow reaches, so new shaders are made a little sooner.
 
-### FSR: ten fixes from a careful review
-
-**Fixed**
-
-- F10's FSR version rows now show what really runs when the launcher or a variable sets the version: "3.1" only when a 3.1 version was taken, else "Newest". Before, they could show your old menu choice while FSR 4 ran.
-- If FSR cannot be made in any version, F10 now says which version failed instead of repeating an older line.
-- A refused FSR 3.1 pick now tries the older versions first and only then the newest, so it no longer jumps straight to FSR 4.
-- The Ready check no longer offers the 90 MB FSR download to a card that is not a Radeon when FSR is not picked.
-- Getting AMD's FSR files: if moving them in fails halfway, every old file goes back, so no mix of two FSR sets is left behind.
-- The AMD FSR card stays visible after a card change while one of its choices is still set, so it can be put back to "F10 menu decides".
-- The 3x to 6x frame generation hint now says it applies when the generator is left automatic here and in F10.
-- FSR version words are read the same way everywhere: "FSR 3.1", "v3.1", latest and auto all work in the launcher's run list too.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `ef5bbe41` | `ViceLarp-ef5bbe41-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `ef5bbe41` (CI) | `ViceLarp-ef5bbe41-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `ac4198e0` | `ViceLarp-ac4198e0-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `ac4198e0` (CI) | `ViceLarp-ac4198e0-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -84,6 +89,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-ef5bbe41.zip` SHA-256: `91d2a6f250fcf3656ba85aa4045c6430e435abc57601fcbf82d8a5fa4b027fc7`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-ef5bbe41.zip -Algorithm SHA256`.
+`ViceLarp-ac4198e0.zip` SHA-256: `6448eda64b8ec081749fdf1d3cce1ff6f48a13730a3c77414406c269f59a20f8`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-ac4198e0.zip -Algorithm SHA256`.
 
