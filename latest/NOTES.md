@@ -1,9 +1,23 @@
-# ViceLarp 2.0.0-amd, build `3569ad31`
+# ViceLarp 2.0.0-amd, build `2d1042da`
 
-**New install:** download `ViceLarp-3569ad31.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-2d1042da.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### Glass on every page, aim assist tuning
+
+**New**
+
+- Every page in the Glass look now has grouped rows with icons and status chips: Mods, Runs, Graphics, Controls, Tools, Language, About.
+- Runs: compare two runs side by side, with the change in each figure and the switches that differed.
+- Tools > This PC: a small live graph beside each reading.
+- F9 > Weapons: separate sliders for aim slowdown, aim pull and assist range, live as you move them.
+- F9 > Weapons: "Go to aim test range" to try aim assist on still targets, and "Leave test range" to go back where you were.
+
+**Better**
+
+- The updater is now tested with real ViceLarp builds: your settings, saves, cache, logs and mods stay exactly as they were.
 
 ### A new look: Glass
 
@@ -64,25 +78,12 @@
 
 - F10 > Controls > Keyboard driving says what W / S do right now, and F5 shows the same line when you press it.
 
-### Skip missions, and controls that stay yours
-
-**New**
-
-- Mission Skipper, an addon for Kerosene: F3 > Addons > Mission Skipper marks a story mission on offer as completed and moves the story on. Your saves are copied and checked before every skip, and Restore-Mission-Skip-Backup.cmd puts a copy back. A mission already running has to be quit first. Add it on the Mods page. It is new and has not been played with yet.
-- F10 > Controls has a Map row, so the map can have its own key.
-- A ready key layout where R reloads, E interacts and the left mouse button punches when unarmed: docs/controls.r-reload.ini in the source.
-
-**Fixed**
-
-- Driving with WASD and the aircraft keys no longer stay off after one stray press of F5: its on-foot keys end when you leave the vehicle.
-- Your own key layout is kept when you try a controls preset or reset the controls; the Custom profile brings it back. Before, it was lost.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `3569ad31` | `ViceLarp-3569ad31-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `3569ad31` (CI) | `ViceLarp-3569ad31-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `2d1042da` | `ViceLarp-2d1042da-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `2d1042da` (CI) | `ViceLarp-2d1042da-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -91,6 +92,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-3569ad31.zip` SHA-256: `cfba27f5b801f750f21233e8127b8d59b03bcf134a1522689c7b8b606a5cea82`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-3569ad31.zip -Algorithm SHA256`.
+`ViceLarp-2d1042da.zip` SHA-256: `50143854609e2cfcce123f5afe363406e7d6714cf02d9b1efb24a399ebed1ba7`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-2d1042da.zip -Algorithm SHA256`.
 
