@@ -1,9 +1,16 @@
-# ViceLarp 2.0.0-amd, build `d6605751`
+# ViceLarp 2.0.0-amd, build `267e0325`
 
-**New install:** download `ViceLarp-d6605751.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-267e0325.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### Your mods on the Mods page
+
+**Better**
+
+- Glass: your mods, their profiles and the Mod Menu switch are at the top of the Mods page now, as "Your mods", above the mods to get. The Play page keeps what a start needs. Every note that says where the switch is says so, and Ctrl+K finds it there. Classic is unchanged.
+- Play: the Ready check's subtitle says what it adds to the Ready list above it, and the Shaders card's three switches are parted like other lists. Tools: the Check section has a subtitle.
 
 ### Your last good run's settings, tidier pages
 
@@ -81,26 +88,12 @@
 - The game starts faster (upstream fix).
 - A check the renderer makes many times a frame no longer slows down as more threads make it.
 
-### Glass on every page, aim assist tuning
-
-**New**
-
-- Every page in the Glass look now has grouped rows with icons and status chips: Mods, Runs, Graphics, Controls, Tools, Language, About.
-- Runs: compare two runs side by side, with the change in each figure and the switches that differed.
-- Tools > This PC: a small live graph beside each reading.
-- F9 > Weapons: separate sliders for aim slowdown, aim pull and assist range, live as you move them.
-- F9 > Weapons: "Go to aim test range" to try aim assist on still targets, and "Leave test range" to go back where you were.
-
-**Better**
-
-- The updater is now tested with real ViceLarp builds: your settings, saves, cache, logs and mods stay exactly as they were.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `d6605751` | `ViceLarp-d6605751-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `d6605751` (CI) | `ViceLarp-d6605751-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `267e0325` | `ViceLarp-267e0325-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `267e0325` (CI) | `ViceLarp-267e0325-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -109,6 +102,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-d6605751.zip` SHA-256: `df8250662cd35f68d6a07fa94888f83f70c18dd6b15ffe8970a52c6b0885c86b`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-d6605751.zip -Algorithm SHA256`.
+`ViceLarp-267e0325.zip` SHA-256: `522e8fccd23623b3cc32fdd9485ab0e2df6b43d63ba29e4ba9b478ec1f95f6e4`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-267e0325.zip -Algorithm SHA256`.
 
