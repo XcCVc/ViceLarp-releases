@@ -1,9 +1,29 @@
-# ViceLarp 2.0.0-amd, build `56ddce72`
+# ViceLarp 2.0.0-amd, build `1a711ccc`
 
-**New install:** download `ViceLarp-56ddce72.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-1a711ccc.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### Saves off the game's thread, stick tuning, your photos
+
+**New**
+
+- Controls, with a controller: a dead zone for each stick (for a worn stick that drifts) and a curve for aiming and for steering (Fine: small moves slower, full tilt as fast as before). Saved into controls.ini with Undo; the game uses them from its next start.
+- Runs: what each setting costs on your PC. Every two runs that differ in one setting only (a few minutes each, not compiling, not held at the cap) teach what that setting did to your frame rate, and it is kept after the runs themselves drop off the page. "Learn next" names the big settings not learned yet, to change one at a time.
+- Play: your photos. The newest five from photo mode (and share cards), small, under Ready; a click opens one, Open folder the folder. Read only, on a thread of its own.
+- Tools, Windows check: hardware-accelerated GPU scheduling (AMD asks for it on with FSR frame generation) and how old the graphics driver is, with a link to the card maker's driver page. Read only.
+- Tools, Save backups: a second copy of each backup in a folder you choose, best on another drive, so a dead disk does not take both. The newest copies are kept, as with the first.
+
+**Better**
+
+- F9, Weapons: the aim test range is gone (its teleport, its targets and its corner line), as asked. The aim assist and its four sliders stay as they were.
+- Alt-tabbed, the game draws at most 30 frames a second, so the card cools down and the rest of the PC stays quick. That time is left out of the run's figures (frame times, rate on screen, card busy).
+- An update or repair that would not fit on the drive says so before it writes a file, with how much room it needs.
+
+**Faster**
+
+- Saving no longer stops the game while the save is written: the game hands it over and goes on, and it is written in the background, in order. When the game quits, it waits for the save first, so the last save is kept.
 
 ### Smoother sound, steady night windows
 
@@ -72,30 +92,12 @@
 
 - Kerosene (F3): fixes for small hitches every second or two, from Kerosene 0.11.1.
 
-### New GG menus, mods from inside the game, aim assist
-
-**New**
-
-- GG Mod (F9) and GG Engine (F11) are a side panel now, in the launcher's look, so the game stays in view. Full page names, more rows.
-- F9 > Mods: turn a mod on or off, or add one from the extras folder, while you play. The change happens at the next start.
-- F9 > Weapons: aim assist for mouse and keyboard (slowdown near a target, soft pull). Off unless you turn it on.
-- F9 > Realism: recoil, weapon sway, health regeneration, harder falls, damage affects driving. All off unless you turn them on.
-
-**Fixed**
-
-- A mouse button whose release was lost no longer stays held.
-- A replacement pipeline the driver refused is made again.
-
-**Better**
-
-- The 5-second log line says how many pipelines were made in play and how long draws waited for them.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `56ddce72` | `ViceLarp-56ddce72-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `56ddce72` (CI) | `ViceLarp-56ddce72-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `1a711ccc` | `ViceLarp-1a711ccc-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `1a711ccc` (CI) | `ViceLarp-1a711ccc-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -104,6 +106,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-56ddce72.zip` SHA-256: `9b7f1ff4275477194602d388d035505a0790c7a9638e5d595391c222cbb1bfc1`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-56ddce72.zip -Algorithm SHA256`.
+`ViceLarp-1a711ccc.zip` SHA-256: `352a270b65b5dbab8c5b71582e0d6f0de2da4b5f7b9fcb05365a83886e6ded8c`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-1a711ccc.zip -Algorithm SHA256`.
 
