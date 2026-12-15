@@ -1,9 +1,30 @@
-# ViceLarp 2.0.0-amd, build `2d1042da`
+# ViceLarp 2.0.0-amd, build `4a9c060d`
 
-**New install:** download `ViceLarp-2d1042da.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-4a9c060d.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### A living window, Leonida Menu, mod signs
+
+**New**
+
+- Glass: the window's background is alive. Aurora, a neon grid and the city's lights follow the time of day and lean with the pointer.
+- Glass sidebar: a glass dock that slides between pages and casts its shadow on the page, with a tip in its free room.
+- Play: a dashboard with your play time in 3D, lit by the sun or the night, with Resume and your recent runs.
+- Welcome back: a short reel with your name, lit by the window's lights, and a tip each time.
+- Tools > Problems: one zip of your logs with your name, paths and email taken out, ready to send.
+- Mods: each library mod carries a sign from a scan in a copy sandbox: Checked, Warning, Tool, Nothing to install or Not tested. Point at the sign for what was found.
+- Leonida Menu (its own DLL in mods): opens on Pause, not F4, so it never clashes with Kerosene or the overlay. Numpad 7, 1 and 5 (Num Lock on) stand in for Home, End and F2. Its menu text still says F4.
+
+**Fixed**
+
+- A black screen on some world loads (upstream fix).
+
+**Faster**
+
+- The game starts faster (upstream fix).
+- A check the renderer makes many times a frame no longer slows down as more threads make it.
 
 ### Glass on every page, aim assist tuning
 
@@ -66,24 +87,12 @@
 - What you change in F10 while playing shows in the launcher afterwards.
 - The mark is redrawn for small sizes.
 
-### WASD driving comes back
-
-**Fixed**
-
-- Vehicles drive with W / S again. Older versions could switch keyboard driving off on their own (in a key layout they read as Custom, or with one press of Space on its row in F10) and it stayed off, so only the mouse buttons drove. It is on again unless you use Modern PC or switch it off yourself, and resetting the controls brings it back.
-- W / S keep gas and brake when the game reports the weapon wheel as open while you hold no wheel key.
-- A diagonal mouse movement is no longer split over two frames.
-
-**Better**
-
-- F10 > Controls > Keyboard driving says what W / S do right now, and F5 shows the same line when you press it.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `2d1042da` | `ViceLarp-2d1042da-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `2d1042da` (CI) | `ViceLarp-2d1042da-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `4a9c060d` | `ViceLarp-4a9c060d-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `4a9c060d` (CI) | `ViceLarp-4a9c060d-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -92,6 +101,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-2d1042da.zip` SHA-256: `50143854609e2cfcce123f5afe363406e7d6714cf02d9b1efb24a399ebed1ba7`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-2d1042da.zip -Algorithm SHA256`.
+`ViceLarp-4a9c060d.zip` SHA-256: `25e07c04f8743f3b63da68e5a3467365326aade3d28da3ad363f89f225aca95b`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-4a9c060d.zip -Algorithm SHA256`.
 
