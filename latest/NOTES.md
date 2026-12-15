@@ -1,9 +1,26 @@
-# ViceLarp 2.0.0-amd, build `1a711ccc`
+# ViceLarp 2.0.0-amd, build `d6605751`
 
-**New install:** download `ViceLarp-1a711ccc.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-d6605751.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### Your last good run's settings, tidier pages
+
+**New**
+
+- Tools, Settings backups: your last good run. A run of 5 minutes or more that ends without a crash keeps the settings it started with, apart from the 20 backups. If a change makes the game crash, one click puts them back (the settings now are backed up first, your play time and runs stay), and the crash message says where it is.
+
+**Fixed**
+
+- Tools, Settings backups: putting one back keeps today's play time, runs, what each setting costs and the What's New already seen. Before, a start right after could read the backup's older ones.
+- Language: before the Arabic pack is in, each font's line is whole, not cut off at the bottom of its row.
+- Runs: "Learn next" shows its whole sentence, and the costs card has a subtitle like the others.
+- Play: the Ready list's Shaders row says "Not checked yet" in full (the whole line on hover). Graphics: the FSR note under Upscaler lines up with the row's words.
+
+**Better**
+
+- Play: the hero's day figures say "Since" and "First run", short enough to fit.
 
 ### Saves off the game's thread, stick tuning, your photos
 
@@ -78,26 +95,12 @@
 
 - The updater is now tested with real ViceLarp builds: your settings, saves, cache, logs and mods stay exactly as they were.
 
-### A new look: Glass
-
-**New**
-
-- Glass: a new look with a sidebar, grouped settings and a night skyline on Play. Classic (the orange and black look) is one click away at the bottom of the sidebar, under Look.
-- A new welcome that comes down into the skyline. Click or press a key to skip it; Reduce motion turns it into a fade.
-- Graphics: eight performance profiles in one step, with Undo, and a suggestion for this PC's card and display.
-- Tools > This PC: the card's memory, temperature, fan and clocks where Windows reports them. Read only: nothing is ever changed.
-- Controls: what each key does on foot and at the wheel.
-
-**Faster**
-
-- Kerosene (F3): fixes for small hitches every second or two, from Kerosene 0.11.1.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `1a711ccc` | `ViceLarp-1a711ccc-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `1a711ccc` (CI) | `ViceLarp-1a711ccc-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `d6605751` | `ViceLarp-d6605751-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `d6605751` (CI) | `ViceLarp-d6605751-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -106,6 +109,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-1a711ccc.zip` SHA-256: `352a270b65b5dbab8c5b71582e0d6f0de2da4b5f7b9fcb05365a83886e6ded8c`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-1a711ccc.zip -Algorithm SHA256`.
+`ViceLarp-d6605751.zip` SHA-256: `df8250662cd35f68d6a07fa94888f83f70c18dd6b15ffe8970a52c6b0885c86b`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-d6605751.zip -Algorithm SHA256`.
 
