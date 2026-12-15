@@ -1,9 +1,27 @@
-# ViceLarp 2.0.0-amd, build `4a9c060d`
+# ViceLarp 2.0.0-amd, build `56ddce72`
 
-**New install:** download `ViceLarp-4a9c060d.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-56ddce72.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### Smoother sound, steady night windows
+
+**New**
+
+- Tools, Updates: Go back. Puts back the build before this one (the zip kept in updates\), checked like an update, in two clicks. Your cache, saves and settings stay as they are.
+
+**Fixed**
+
+- Sound decoding moved off the game's own audio thread, which held it up and is heard as crackling while driving. Decoding now runs on its own threads, as on the console (from larp-amd).
+- Building windows at night no longer flicker on and off (from larp-amd and LarpCity).
+- A save that changes size while it is read is refused, not loaded half-written (LarpCity).
+- Two rare sound decoding errors at the loudest steps (a sign flipped, a step counted twice) (LarpCity).
+- A map drag let go outside the window stops at the next move.
+- Controller haptics come back after the pad reconnects, with no stale frame from before (LarpCity).
+- The health heart beside the radar is no longer drawn as part of the radar (LarpCity).
+- Two rare GPU crashes: a copy read after its source was let go, and a missing buffer for the ray-tracing index count (LarpCity).
+- Upload slots of recording threads that end are given back.
 
 ### A living window, Leonida Menu, mod signs
 
@@ -72,27 +90,12 @@
 
 - The 5-second log line says how many pipelines were made in play and how long draws waited for them.
 
-### Signs on every option, mods on trial, freezes on record
-
-**New**
-
-- Every option carries a sign for this PC: Highly recommended, Recommended, Depends, Optional or Not important. Click a sign for why, what it costs and a drawn example.
-- Mods rows show the GitHub page, the last update and a warning where one applies. A new mod installs on trial: a checkpoint is taken first, and a crash on the next run takes the mod out again.
-- Freezes are written to logs\freezes.txt with what ran around each long frame, and the Runs page groups the causes.
-- A short welcome as the window opens. Reduce motion turns it off.
-
-**Better**
-
-- Frame generation says what really runs: FSR makes 2x; MVFG makes up to 6x. The Play line shows cap x multiplier.
-- What you change in F10 while playing shows in the launcher afterwards.
-- The mark is redrawn for small sizes.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `4a9c060d` | `ViceLarp-4a9c060d-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `4a9c060d` (CI) | `ViceLarp-4a9c060d-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `56ddce72` | `ViceLarp-56ddce72-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `56ddce72` (CI) | `ViceLarp-56ddce72-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -101,6 +104,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-4a9c060d.zip` SHA-256: `25e07c04f8743f3b63da68e5a3467365326aade3d28da3ad363f89f225aca95b`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-4a9c060d.zip -Algorithm SHA256`.
+`ViceLarp-56ddce72.zip` SHA-256: `9b7f1ff4275477194602d388d035505a0790c7a9638e5d595391c222cbb1bfc1`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-56ddce72.zip -Algorithm SHA256`.
 
