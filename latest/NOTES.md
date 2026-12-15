@@ -1,9 +1,23 @@
-# ViceLarp 2.0.0-amd, build `ac4198e0`
+# ViceLarp 2.0.0-amd, build `3569ad31`
 
-**New install:** download `ViceLarp-ac4198e0.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-3569ad31.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### A new look: Glass
+
+**New**
+
+- Glass: a new look with a sidebar, grouped settings and a night skyline on Play. Classic (the orange and black look) is one click away at the bottom of the sidebar, under Look.
+- A new welcome that comes down into the skyline. Click or press a key to skip it; Reduce motion turns it into a fade.
+- Graphics: eight performance profiles in one step, with Undo, and a suggestion for this PC's card and display.
+- Tools > This PC: the card's memory, temperature, fan and clocks where Windows reports them. Read only: nothing is ever changed.
+- Controls: what each key does on foot and at the wheel.
+
+**Faster**
+
+- Kerosene (F3): fixes for small hitches every second or two, from Kerosene 0.11.1.
 
 ### New GG menus, mods from inside the game, aim assist
 
@@ -63,24 +77,12 @@
 - Driving with WASD and the aircraft keys no longer stay off after one stray press of F5: its on-foot keys end when you leave the vehicle.
 - Your own key layout is kept when you try a controls preset or reset the controls; the Custom profile brings it back. Before, it was lost.
 
-### More shader and runtime fixes from the main larp project
-
-**Fixed**
-
-- Shader translation: two more console instruction forms are read (operandless VOP1, the VOP3 CMPX execution mask), a constant given to a 64-bit float is read as a double, and a value one lane wrote is no longer taken as the same for the whole wave.
-- A title id written as 0x... or with spaces is read right, a switch whose value is not text counts as off, and two larp processes no longer race on the same temporary file.
-- The shader translation changed again, so the first start after this update makes the game's shaders once more (one wait at the menu; if you had not started the last build yet, it is the only one).
-
-**Faster**
-
-- The shader translator sets up its decode work only where the program's flow reaches, so new shaders are made a little sooner.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `ac4198e0` | `ViceLarp-ac4198e0-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `ac4198e0` (CI) | `ViceLarp-ac4198e0-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `3569ad31` | `ViceLarp-3569ad31-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `3569ad31` (CI) | `ViceLarp-3569ad31-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -89,6 +91,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-ac4198e0.zip` SHA-256: `6448eda64b8ec081749fdf1d3cce1ff6f48a13730a3c77414406c269f59a20f8`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-ac4198e0.zip -Algorithm SHA256`.
+`ViceLarp-3569ad31.zip` SHA-256: `cfba27f5b801f750f21233e8127b8d59b03bcf134a1522689c7b8b606a5cea82`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-3569ad31.zip -Algorithm SHA256`.
 
