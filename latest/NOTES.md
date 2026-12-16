@@ -1,9 +1,17 @@
-# ViceLarp 2.0.0-amd, build `d828c425`
+# ViceLarp 2.0.0-amd, build `7ec27122`
 
-**New install:** download `ViceLarp-d828c425.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-7ec27122.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### What to try next knows your screen
+
+**Better**
+
+- Runs, What to try next: when a run with frame generation put out more pictures than your display shows (144 fps cap x 2x is about 280 on a 165 Hz screen), it now says so first and offers the cap that fits, with one click (80 fps on 165 Hz, 70 on 144 Hz), instead of a lower render size for frames you never saw whole.
+- When the cap held a frame generation run with room to spare, the next cap it offers fits your screen: 60 x 2x on 165 Hz steps to 80 (160), not 90 (180). At 80 it says a higher cap would pass your screen.
+- Glass: when the play bar or the Play page says frame generation passes your screen, that line turns amber and is a link: click it for Graphics' frame generation section, where the caps and multipliers that fit your screen are one click each. The one that keeps your frame generation as it is (80 x 2x on 165 Hz) stands out in amber, so only the cap changes.
 
 ### Frames your screen can show
 
@@ -51,20 +59,12 @@
 - When it is settled, "Use this size" sets that render size and a cap at your frame rate. "Put back my settings" undoes the tries.
 - Nothing is guessed: no figure is shown that a benchmark did not measure, and a run capped under your target is tried again.
 
-### Game file check
-
-**New**
-
-- After a good run, ViceLarp keeps a list of the game's files (name, size, time written; no file is opened) in settings-backups.
-- Ready check, before Play: a game file that is gone or empty since that run is named, with the Xbox app's repair steps (the game's menu, Manage, Files, Verify and repair). It warns; it never stops Play.
-- A game update since that run is said, not warned: the first start compiles shaders again, and a mod made for the old version may need its own update.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `d828c425` | `ViceLarp-d828c425-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `d828c425` (CI) | `ViceLarp-d828c425-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `7ec27122` | `ViceLarp-7ec27122-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `7ec27122` (CI) | `ViceLarp-7ec27122-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -73,6 +73,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-d828c425.zip` SHA-256: `1013e0155b5590e9f090a488a02bf8ad64958cfc78369c771a70fa3bdbd006a4`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-d828c425.zip -Algorithm SHA256`.
+`ViceLarp-7ec27122.zip` SHA-256: `fddf95267dff08fc7f511eaebb37c48f136913e2c4192ad9b45d6d6acc92e858`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-7ec27122.zip -Algorithm SHA256`.
 
