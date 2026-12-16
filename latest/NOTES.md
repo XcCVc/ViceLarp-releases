@@ -1,9 +1,15 @@
-# ViceLarp 2.0.0-amd, build `9c5a860a`
+# ViceLarp 2.0.0-amd, build `373daead`
 
-**New install:** download `ViceLarp-9c5a860a.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-373daead.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### Graphics opens on what you use
+
+**Better**
+
+- Graphics (Glass look): on a card with more than 6 GB of its own memory, Potato mode moves from the top of the page to its foot, so Display and Frame rate come right under Profile. On a card it is made for, it stays on top. Picking Potato in Performance profile scrolls to it.
 
 ### F10 says when frame generation passes your screen
 
@@ -31,18 +37,12 @@
 - Play, Last run (Glass look): a run that ended at its cap no longer shows the "Cap" label over its own bar; the label moves to the other side of the cap line.
 - Runs, Compare runs (Glass look): in a small window, "On screen (frame generation)" ran into the figure beside it. The labels' column now fits its longest label.
 
-### Send problems says how it played
-
-**Better**
-
-- Tools, Send problems: the zip now also takes how the game played: the frame rates of every run kept (fps, 1% low, what reached the screen, and the switches each run started with) and your two newest Test my PC reports, with your name and folders taken out as before. A zip after a stuttery run that never crashed used to say "nothing to send"; now it says how it went.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `9c5a860a` | `ViceLarp-9c5a860a-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `9c5a860a` (CI) | `ViceLarp-9c5a860a-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `373daead` | `ViceLarp-373daead-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `373daead` (CI) | `ViceLarp-373daead-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -51,6 +51,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-9c5a860a.zip` SHA-256: `fc082724e14ba9b429543512b367e3945ecbac6a4c9747aef1237a4ee87d9edd`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-9c5a860a.zip -Algorithm SHA256`.
+`ViceLarp-373daead.zip` SHA-256: `06806405eacb52a0b8703bace1b7ea0a135d074fea3a66caa159204ac2986932`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-373daead.zip -Algorithm SHA256`.
 
