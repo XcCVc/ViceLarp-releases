@@ -1,62 +1,60 @@
-# ViceLarp 2.0.0-amd, build `97f093b4`
+# ViceLarp 2.0.0-amd, build `d6ff79a5`
 
-**New install:** download `ViceLarp-97f093b4.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-d6ff79a5.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
 
-### Freeze clip: Scroll Lock right after a stutter
+### Find my best settings
 
 **New**
 
-- In game: press Scroll Lock right after a stutter. The last 10 s of frame times, the stutters among them with what was seen, and the log's last lines are kept in logs\freeze-clip-<time>.txt (the newest 5 stay). A notice says it was kept. Scroll Lock because every F key is already someone's (Kerosene has F12).
-- Tools, Problem reports: Send problems puts the freeze clips in its zip, under freeze-clips\, your user name and folders taken out like the rest. A clip alone is enough to make the zip.
-- GG Engine (F11): the Performance panel row says what Scroll Lock does. Menus and hotkeys (Glass) lists it.
+- Runs page, Find my best settings (Glass): pick a frame rate to hold, and it finds the sharpest render size that holds it on this PC, from your own in-game benchmarks (GG Mod, Benchmark, 60 s you drive).
+- Each size shows what its benchmark measured: holds or misses, the frame rate, the 1% low and the freezes. "Play at this size" sets the next size to try and starts the game; three runs at most settle it.
+- When it is settled, "Use this size" sets that render size and a cap at your frame rate. "Put back my settings" undoes the tries.
+- Nothing is guessed: no figure is shown that a benchmark did not measure, and a run capped under your target is tried again.
+
+### Game file check
+
+**New**
+
+- After a good run, ViceLarp keeps a list of the game's files (name, size, time written; no file is opened) in settings-backups.
+- Ready check, before Play: a game file that is gone or empty since that run is named, with the Xbox app's repair steps (the game's menu, Manage, Files, Verify and repair). It warns; it never stops Play.
+- A game update since that run is said, not warned: the first start compiles shaders again, and a mod made for the old version may need its own update.
+
+### Mod keys and the mod clash check
+
+**New**
+
+- Mods page, Mod keys (Glass): every key a mod that is on asks for in its own settings file (the .ini beside it, or in its folder), with what else uses that key: F10, GG Mod, GG Engine, Scroll Lock, the game's own controls, Kerosene, or another mod.
+- A key that clashes gets a "Move to ..." button with a free key. It writes that one value, in the same form the file uses (0x2D, 45, F3), keeps the file as it was beside it (.before-vicelarp), and the mod takes it at the next start.
+- Ready check, before Play: a mod key that clashes, or the same mod on twice under two names (it loads and hooks the game twice), is named with what to do. It warns; it never stops Play.
+- Only what the settings file says is read: a number that could be a count, or a key with Ctrl or Shift, is left alone.
+
+### VRAM guard
+
+**New**
+
+- Each run now keeps the most of the card's memory it had in use, and the budget Windows gave the game then (the run's line in play.log ends "card memory peak 15120 of 15600 MB").
+- Runs, What to try next: when a run came within 8% of that budget, it offers Texture detail one step down (F10, Upscaling), with the run's own figures. Nothing is changed for you.
 
 **Faster**
 
-- Keeping the last seconds costs each frame one store to memory: no lock, no file. The file is written on its own thread only when you press the key.
+- Keeping the peak costs one atomic step when the layer already looks at the card's memory (once a frame at most): no new query.
 
-### Beta channel for new builds
-
-**New**
-
-- Tools, Updates (Glass): Build channel. Stable is the default and what everyone gets. Beta gets newer builds first, as soon as they pass every check, before they go to Stable; when Stable is newer, Beta gets Stable. Switching looks on GitHub again at once. A beta build says "beta" beside its number. Going back to Stable keeps the build you have until Stable passes it.
-
-### F10 Controls in Arabic
-
-**Better**
-
-- F10 in Arabic: the Controls page is in Arabic too: every key's name and what it does, the mouse and driving rows, and the layout notes. 144 lines that were still in English. The Headlights line now says what the key does today (B on Classic PC, X on Modern PC, hold to duck). Names stay as names: HDR, Potato, AMD Anti-Lag 2, NVIDIA Reflex.
-
-### Tidier Glass rows: mods, empty lists, Ultra+
-
-**Better**
-
-- Mods, Your mods (Glass): each installed mod is a row like the rest of Glass, its switch at the right, and says whether it loads with the game and from which folder (or that it is off and kept as .off).
-- Mods, Your mods (Glass): Kerosene, GG Extras and Installed mods are rows too, each with its button at the right (Reinstall, Add GG Extras, Rescan, Open folder) and one line on what is in and on.
-- Graphics (Glass): Ultra+ is a row like the others, saying it is switched in F10. Tools: Back up now and Open backups line up with the row they act on.
-
-**Fixed**
-
-- Glass: a list with nothing in it yet (No run kept yet, Nothing learned yet, Time one run, No stutter map) lines up with the rows beside it, and its last line is no longer cut off at the bottom.
-
-### What changed since your last good run
+### Disk guard for your saves
 
 **New**
 
-- Tools, Settings backups: under "Your last good run", what is not as that run started: each setting by its row's name, then and now ("Frame generation: 2x, now Off"), the mods turned on or off since, and the other settings files that differ, such as controls.ini or a mod's own. After a crash, the cause is most often in that list. Records, the launcher's looks and play time are not counted as changes. Glass only.
-
-**Better**
-
-- Play: the chip over "Ready to play" says how many things want a look ("1 thing to check") and names them when you point at it, instead of a bare "Needs check" beside "Ready". The game folder's line names the file it found; the folder is right above it.
+- Ready check, before Play: when your saves are on another drive than the Larp folder, that drive is checked too. Under 2 GB free it warns; under 0.5 GB the Play page marks it a problem and names the folder, because a save written to a full drive can be cut short and lost.
+- Your shader cache's drive is checked as before (under 8 GB a warning, under 2 GB held back).
 
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `97f093b4` | `ViceLarp-97f093b4-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `97f093b4` (CI) | `ViceLarp-97f093b4-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `d6ff79a5` | `ViceLarp-d6ff79a5-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `d6ff79a5` (CI) | `ViceLarp-d6ff79a5-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -65,6 +63,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-97f093b4.zip` SHA-256: `ef9bc1c72697c554ff8f649399925fd6fc0ce655b40c977df1bda9bb3429413d`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-97f093b4.zip -Algorithm SHA256`.
+`ViceLarp-d6ff79a5.zip` SHA-256: `e6ed20f522b7e3f421716abc129bc6b1bef7ea1cea9beb4e9372c924b728a934`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-d6ff79a5.zip -Algorithm SHA256`.
 
