@@ -1,9 +1,21 @@
-# ViceLarp 2.0.0-amd, build `f314422a`
+# ViceLarp 2.0.0-amd, build `d828c425`
 
-**New install:** download `ViceLarp-f314422a.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-d828c425.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### Frames your screen can show
+
+**Fixed**
+
+- Glass: with frame generation on, the play bar no longer claims more frames on screen than your display shows. 144 fps cap x 2x on a 165 Hz screen now reads "= 288, but your screen shows 165", and Graphics says the rest tear (or are dropped with No tearing on) while your card still makes them, above the caps and multipliers that fit your screen.
+- The Smooth frame gen profile capped at your display's rate, so 2x made twice what your screen shows (165 x 2 = 330 on 165 Hz). It now caps at half (80 on 165 Hz, 70 on 144 Hz, 120 on 240 Hz; 60 at least), so every frame made reaches the screen.
+- Glass Play page: "Last 7 days" counts the runs kept from before the launcher started counting days, and their days fill in on the week's bars. When you played this week before the counting began and no run says how long, it reads "Unknown" instead of "0 m".
+
+**New**
+
+- 70 and 80 fps caps, in the launcher and in F10: with 2x frame generation they make 140 and 160, which fit a 144 or 165 Hz screen. Graphics' "Aim for 165 on screen" now offers 80 x 2x, and Find my best settings can aim for 70 or 80.
 
 ### Frame generation after a cut
 
@@ -47,21 +59,12 @@
 - Ready check, before Play: a game file that is gone or empty since that run is named, with the Xbox app's repair steps (the game's menu, Manage, Files, Verify and repair). It warns; it never stops Play.
 - A game update since that run is said, not warned: the first start compiles shaders again, and a mod made for the old version may need its own update.
 
-### Mod keys and the mod clash check
-
-**New**
-
-- Mods page, Mod keys (Glass): every key a mod that is on asks for in its own settings file (the .ini beside it, or in its folder), with what else uses that key: F10, GG Mod, GG Engine, Scroll Lock, the game's own controls, Kerosene, or another mod.
-- A key that clashes gets a "Move to ..." button with a free key. It writes that one value, in the same form the file uses (0x2D, 45, F3), keeps the file as it was beside it (.before-vicelarp), and the mod takes it at the next start.
-- Ready check, before Play: a mod key that clashes, or the same mod on twice under two names (it loads and hooks the game twice), is named with what to do. It warns; it never stops Play.
-- Only what the settings file says is read: a number that could be a count, or a key with Ctrl or Shift, is left alone.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `f314422a` | `ViceLarp-f314422a-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `f314422a` (CI) | `ViceLarp-f314422a-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `d828c425` | `ViceLarp-d828c425-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `d828c425` (CI) | `ViceLarp-d828c425-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -70,6 +73,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-f314422a.zip` SHA-256: `82969a033557306d5820f86790c923d668f56c0b9a97ac7f61abd49695b8fc26`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-f314422a.zip -Algorithm SHA256`.
+`ViceLarp-d828c425.zip` SHA-256: `1013e0155b5590e9f090a488a02bf8ad64958cfc78369c771a70fa3bdbd006a4`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-d828c425.zip -Algorithm SHA256`.
 
