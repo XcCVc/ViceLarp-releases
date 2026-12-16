@@ -1,9 +1,41 @@
-# ViceLarp 2.0.0-amd, build `7ec27122`
+# ViceLarp 2.0.0-amd, build `6f666598`
 
-**New install:** download `ViceLarp-7ec27122.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-6f666598.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### Send problems says how it played
+
+**Better**
+
+- Tools, Send problems: the zip now also takes how the game played: the frame rates of every run kept (fps, 1% low, what reached the screen, and the switches each run started with) and your two newest Test my PC reports, with your name and folders taken out as before. A zip after a stuttery run that never crashed used to say "nothing to send"; now it says how it went.
+
+### Fixes from larp itself
+
+**Better**
+
+- Textures: after a busy stretch lowered texture detail to save card memory, detail now comes back once things calm down. Before, a full texture pool could hold it low for the rest of the run.
+
+**Fixed**
+
+- World load: pipelines the game makes while the world loads are now counted under one lock, so a worker can't miss a late one. This builds on the load fix that ended the long black screen.
+- Ray tracing: updates re-check their source and size before they are recorded, and a failed build no longer leaves a stale one behind.
+- GPU waits: a wait that was already met is no longer lost when signals are batched, and a failed wait no longer frees memory the card is still using.
+- MSAA resolves of mismatched sizes are clipped to fit or refused, instead of writing past the picture.
+- Game memory: late commits inside 64 KiB reserved ranges now work, and a failure rolls back cleanly.
+- With "screen edges" on an ultrawide screen, the HUD keeps its 16:9 shape.
+- If the game's hooks only partly install, larp now stops cleanly and gives your mouse back, instead of carrying on half-hooked.
+- Built shader replacements are no longer hidden by a folder that holds only their source.
+- Buffer uploads: when one is dropped halfway, a load waiting for room hears it at once instead of up to a second later, and uploads still being read keep their room, so the 256 MB bound holds.
+
+### Small windows say it whole
+
+**Fixed**
+
+- Glass, in a small window: where the play bar had room only for "144 fps cap x 2x FSR = 288,..." it now says "Past your 165 Hz screen" (still amber, still a link, the whole line on hover).
+- Glass Play page, in a small window: "Last 7 days" was cut to "La..." beside "Unknown"; there the value is a dash, and the note on hover says why.
+- Glass Runs page, in a small window: Find my best settings' first line was cut ("...one run at Qualit..."); it now reads "No benchmark with a render size yet", with the first step under it.
 
 ### What to try next knows your screen
 
@@ -25,46 +57,12 @@
 
 - 70 and 80 fps caps, in the launcher and in F10: with 2x frame generation they make 140 and 160, which fit a 144 or 165 Hz screen. Graphics' "Aim for 165 on screen" now offers 80 x 2x, and Find my best settings can aim for 70 or 80.
 
-### Frame generation after a cut
-
-**Fixed**
-
-- Frame generation (FSR and DLSS): a camera cut the game does not mark itself (a respawn, a jump to another camera) starts the generation anew, so the first picture after it is no longer smeared across the two scenes. A fast car or plane is not taken for a cut. The run report counts these as "camera jumps".
-
-**Better**
-
-- Glass: a row that only says something, with no button beside it (Runs' Learn next, Tools' live card and PC line), uses the whole width instead of stopping two thirds of the way.
-- Glass Controls: the top row is Device (not Play with a second time) and the section says what it holds; at the smallest window its line stays whole with the choice under it, as the stick rows do. The left stick's line says what lowering it does too.
-
-### Glass at every window size
-
-**Fixed**
-
-- Glass, at the smallest window: a picker wider than its room (the stick dead zones) goes under its words instead of over them, and the Graphics page's Recommended card and profile list no longer run past the right edge.
-
-**Better**
-
-- Glass: Mods' icon is a sparkle, not a plus that read as "add"; a mod's own file shows a puzzle piece, and the Mod Menu row GG Engine's sliders.
-- Glass, in a wide or full-screen window: the page sits in the middle instead of hugging the sidebar, and the bar at the bottom lines up with it.
-- Glass: this card is as tall as what it says, not a tall sheet with one entry at its top.
-- Glass, at the usual window size: the bar at the bottom leaves out a whole piece (the controller first) instead of cutting the frame rate in half, and a long page intro takes two lines instead of stopping mid-sentence. While the game runs it says how long in words, not the clock a second time and a process number.
-- Glass, Play page: after a week without play, the empty week chart says so instead of looking unfinished.
-
-### Find my best settings
-
-**New**
-
-- Runs page, Find my best settings (Glass): pick a frame rate to hold, and it finds the sharpest render size that holds it on this PC, from your own in-game benchmarks (GG Mod, Benchmark, 60 s you drive).
-- Each size shows what its benchmark measured: holds or misses, the frame rate, the 1% low and the freezes. "Play at this size" sets the next size to try and starts the game; three runs at most settle it.
-- When it is settled, "Use this size" sets that render size and a cap at your frame rate. "Put back my settings" undoes the tries.
-- Nothing is guessed: no figure is shown that a benchmark did not measure, and a run capped under your target is tried again.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `7ec27122` | `ViceLarp-7ec27122-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `7ec27122` (CI) | `ViceLarp-7ec27122-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `6f666598` | `ViceLarp-6f666598-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `6f666598` (CI) | `ViceLarp-6f666598-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -73,6 +71,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-7ec27122.zip` SHA-256: `fddf95267dff08fc7f511eaebb37c48f136913e2c4192ad9b45d6d6acc92e858`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-7ec27122.zip -Algorithm SHA256`.
+`ViceLarp-6f666598.zip` SHA-256: `5707c0d094e8408ac5d42c30eb59028b3541620e2cb1ca16eecac70baa0fc7bb`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-6f666598.zip -Algorithm SHA256`.
 
