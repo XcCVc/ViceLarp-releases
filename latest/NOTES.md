@@ -1,9 +1,20 @@
-# ViceLarp 2.0.0-amd, build `ab1c0303`
+# ViceLarp 2.0.0-amd, build `f314422a`
 
-**New install:** download `ViceLarp-ab1c0303.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-f314422a.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### Frame generation after a cut
+
+**Fixed**
+
+- Frame generation (FSR and DLSS): a camera cut the game does not mark itself (a respawn, a jump to another camera) starts the generation anew, so the first picture after it is no longer smeared across the two scenes. A fast car or plane is not taken for a cut. The run report counts these as "camera jumps".
+
+**Better**
+
+- Glass: a row that only says something, with no button beside it (Runs' Learn next, Tools' live card and PC line), uses the whole width instead of stopping two thirds of the way.
+- Glass Controls: the top row is Device (not Play with a second time) and the section says what it holds; at the smallest window its line stays whole with the choice under it, as the stick rows do. The left stick's line says what lowering it does too.
 
 ### Glass at every window size
 
@@ -45,23 +56,12 @@
 - Ready check, before Play: a mod key that clashes, or the same mod on twice under two names (it loads and hooks the game twice), is named with what to do. It warns; it never stops Play.
 - Only what the settings file says is read: a number that could be a count, or a key with Ctrl or Shift, is left alone.
 
-### VRAM guard
-
-**New**
-
-- Each run now keeps the most of the card's memory it had in use, and the budget Windows gave the game then (the run's line in play.log ends "card memory peak 15120 of 15600 MB").
-- Runs, What to try next: when a run came within 8% of that budget, it offers Texture detail one step down (F10, Upscaling), with the run's own figures. Nothing is changed for you.
-
-**Faster**
-
-- Keeping the peak costs one atomic step when the layer already looks at the card's memory (once a frame at most): no new query.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `ab1c0303` | `ViceLarp-ab1c0303-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `ab1c0303` (CI) | `ViceLarp-ab1c0303-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `f314422a` | `ViceLarp-f314422a-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `f314422a` (CI) | `ViceLarp-f314422a-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -70,6 +70,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-ab1c0303.zip` SHA-256: `f395c72aeaac744bee74a89b569946019277d1ee43730a0df7af2aa0f81b123b`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-ab1c0303.zip -Algorithm SHA256`.
+`ViceLarp-f314422a.zip` SHA-256: `82969a033557306d5820f86790c923d668f56c0b9a97ac7f61abd49695b8fc26`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-f314422a.zip -Algorithm SHA256`.
 
