@@ -1,9 +1,17 @@
-# ViceLarp 2.0.0-amd, build `6f666598`
+# ViceLarp 2.0.0-amd, build `a6e0662b`
 
-**New install:** download `ViceLarp-6f666598.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-a6e0662b.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### Unfair comparisons stay grey
+
+**Fixed**
+
+- Runs, Compare runs (Glass look): when two runs can't be compared fairly (different frame-rate caps, a timing run, or a run that compiled shaders), the changes now show in grey, not green or red. Before, an 80 fps cap next to a 144 fps cap showed every figure as a red loss. The reason now shows above the figures, and hovering a change says why it isn't judged. The same goes for the Last run card on Play.
+- Play, Last run (Glass look): a run that ended at its cap no longer shows the "Cap" label over its own bar; the label moves to the other side of the cap line.
+- Runs, Compare runs (Glass look): in a small window, "On screen (frame generation)" ran into the figure beside it. The labels' column now fits its longest label.
 
 ### Send problems says how it played
 
@@ -45,24 +53,12 @@
 - When the cap held a frame generation run with room to spare, the next cap it offers fits your screen: 60 x 2x on 165 Hz steps to 80 (160), not 90 (180). At 80 it says a higher cap would pass your screen.
 - Glass: when the play bar or the Play page says frame generation passes your screen, that line turns amber and is a link: click it for Graphics' frame generation section, where the caps and multipliers that fit your screen are one click each. The one that keeps your frame generation as it is (80 x 2x on 165 Hz) stands out in amber, so only the cap changes.
 
-### Frames your screen can show
-
-**Fixed**
-
-- Glass: with frame generation on, the play bar no longer claims more frames on screen than your display shows. 144 fps cap x 2x on a 165 Hz screen now reads "= 288, but your screen shows 165", and Graphics says the rest tear (or are dropped with No tearing on) while your card still makes them, above the caps and multipliers that fit your screen.
-- The Smooth frame gen profile capped at your display's rate, so 2x made twice what your screen shows (165 x 2 = 330 on 165 Hz). It now caps at half (80 on 165 Hz, 70 on 144 Hz, 120 on 240 Hz; 60 at least), so every frame made reaches the screen.
-- Glass Play page: "Last 7 days" counts the runs kept from before the launcher started counting days, and their days fill in on the week's bars. When you played this week before the counting began and no run says how long, it reads "Unknown" instead of "0 m".
-
-**New**
-
-- 70 and 80 fps caps, in the launcher and in F10: with 2x frame generation they make 140 and 160, which fit a 144 or 165 Hz screen. Graphics' "Aim for 165 on screen" now offers 80 x 2x, and Find my best settings can aim for 70 or 80.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `6f666598` | `ViceLarp-6f666598-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `6f666598` (CI) | `ViceLarp-6f666598-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `a6e0662b` | `ViceLarp-a6e0662b-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `a6e0662b` (CI) | `ViceLarp-a6e0662b-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -71,6 +67,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-6f666598.zip` SHA-256: `5707c0d094e8408ac5d42c30eb59028b3541620e2cb1ca16eecac70baa0fc7bb`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-6f666598.zip -Algorithm SHA256`.
+`ViceLarp-a6e0662b.zip` SHA-256: `edb77ed900f74f92af880a457e561bafd642bfc8155a6dab8595420d248d5f6a`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-a6e0662b.zip -Algorithm SHA256`.
 
