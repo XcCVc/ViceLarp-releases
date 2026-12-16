@@ -1,9 +1,23 @@
-# ViceLarp 2.0.0-amd, build `d6ff79a5`
+# ViceLarp 2.0.0-amd, build `ab1c0303`
 
-**New install:** download `ViceLarp-d6ff79a5.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-ab1c0303.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### Glass at every window size
+
+**Fixed**
+
+- Glass, at the smallest window: a picker wider than its room (the stick dead zones) goes under its words instead of over them, and the Graphics page's Recommended card and profile list no longer run past the right edge.
+
+**Better**
+
+- Glass: Mods' icon is a sparkle, not a plus that read as "add"; a mod's own file shows a puzzle piece, and the Mod Menu row GG Engine's sliders.
+- Glass, in a wide or full-screen window: the page sits in the middle instead of hugging the sidebar, and the bar at the bottom lines up with it.
+- Glass: this card is as tall as what it says, not a tall sheet with one entry at its top.
+- Glass, at the usual window size: the bar at the bottom leaves out a whole piece (the controller first) instead of cutting the frame rate in half, and a long page intro takes two lines instead of stopping mid-sentence. While the game runs it says how long in words, not the clock a second time and a process number.
+- Glass, Play page: after a week without play, the empty week chart says so instead of looking unfinished.
 
 ### Find my best settings
 
@@ -42,19 +56,12 @@
 
 - Keeping the peak costs one atomic step when the layer already looks at the card's memory (once a frame at most): no new query.
 
-### Disk guard for your saves
-
-**New**
-
-- Ready check, before Play: when your saves are on another drive than the Larp folder, that drive is checked too. Under 2 GB free it warns; under 0.5 GB the Play page marks it a problem and names the folder, because a save written to a full drive can be cut short and lost.
-- Your shader cache's drive is checked as before (under 8 GB a warning, under 2 GB held back).
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `d6ff79a5` | `ViceLarp-d6ff79a5-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `d6ff79a5` (CI) | `ViceLarp-d6ff79a5-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `ab1c0303` | `ViceLarp-ab1c0303-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `ab1c0303` (CI) | `ViceLarp-ab1c0303-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -63,6 +70,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-d6ff79a5.zip` SHA-256: `e6ed20f522b7e3f421716abc129bc6b1bef7ea1cea9beb4e9372c924b728a934`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-d6ff79a5.zip -Algorithm SHA256`.
+`ViceLarp-ab1c0303.zip` SHA-256: `f395c72aeaac744bee74a89b569946019277d1ee43730a0df7af2aa0f81b123b`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-ab1c0303.zip -Algorithm SHA256`.
 
