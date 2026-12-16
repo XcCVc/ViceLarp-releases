@@ -1,9 +1,17 @@
-# ViceLarp 2.0.0-amd, build `373daead`
+# ViceLarp 2.0.0-amd, build `0d4dcdf6`
 
-**New install:** download `ViceLarp-373daead.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-0d4dcdf6.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### Option text gets the room it needs
+
+**Better**
+
+- Graphics, Tools and the other pages (Glass look): an option with a switch or a short note now lets its text run up to it, instead of stopping a dropdown's width short. Lines wrap less: at 960 px wide, Hold my frame rate takes three lines instead of five, and HDR10 and Even frame pacing fit on one.
+- Runs (Glass look): What each setting costs here says which runs it learns from under a How it learns line you can open, like the other Runs cards, instead of only in a note under the pointer, so a controller reaches it too.
+- Controls (Glass look): the Menus and hotkeys list now lines up with the Playing keys above it.
 
 ### Graphics opens on what you use
 
@@ -29,20 +37,12 @@
 
 - Play, Your game (Glass look): in a small window, the small line under a fact now keeps its first parts whole ("1% low 72 fps") instead of cutting a word ("1% low 72 fps · 40 mi..."). A wide window still shows all of it.
 
-### Unfair comparisons stay grey
-
-**Fixed**
-
-- Runs, Compare runs (Glass look): when two runs can't be compared fairly (different frame-rate caps, a timing run, or a run that compiled shaders), the changes now show in grey, not green or red. Before, an 80 fps cap next to a 144 fps cap showed every figure as a red loss. The reason now shows above the figures, and hovering a change says why it isn't judged. The same goes for the Last run card on Play.
-- Play, Last run (Glass look): a run that ended at its cap no longer shows the "Cap" label over its own bar; the label moves to the other side of the cap line.
-- Runs, Compare runs (Glass look): in a small window, "On screen (frame generation)" ran into the figure beside it. The labels' column now fits its longest label.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `373daead` | `ViceLarp-373daead-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `373daead` (CI) | `ViceLarp-373daead-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `0d4dcdf6` | `ViceLarp-0d4dcdf6-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `0d4dcdf6` (CI) | `ViceLarp-0d4dcdf6-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -51,6 +51,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-373daead.zip` SHA-256: `06806405eacb52a0b8703bace1b7ea0a135d074fea3a66caa159204ac2986932`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-373daead.zip -Algorithm SHA256`.
+`ViceLarp-0d4dcdf6.zip` SHA-256: `7ad93eefd70c9455d48a1e2942049a70a9324da326180895dca0db9ac61ac73e`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-0d4dcdf6.zip -Algorithm SHA256`.
 
