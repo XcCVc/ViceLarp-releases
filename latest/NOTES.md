@@ -1,9 +1,19 @@
-# ViceLarp 2.0.0-amd, build `267e0325`
+# ViceLarp 2.0.0-amd, build `365e1f54`
 
-**New install:** download `ViceLarp-267e0325.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-365e1f54.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### What changed since your last good run
+
+**New**
+
+- Tools, Settings backups: under "Your last good run", what is not as that run started: each setting by its row's name, then and now ("Frame generation: 2x, now Off"), the mods turned on or off since, and the other settings files that differ, such as controls.ini or a mod's own. After a crash, the cause is most often in that list. Records, the launcher's looks and play time are not counted as changes. Glass only.
+
+**Better**
+
+- Play: the chip over "Ready to play" says how many things want a look ("1 thing to check") and names them when you point at it, instead of a bare "Needs check" beside "Ready". The game folder's line names the file it found; the folder is right above it.
 
 ### Your mods on the Mods page
 
@@ -67,33 +77,12 @@
 - Two rare GPU crashes: a copy read after its source was let go, and a missing buffer for the ray-tracing index count (LarpCity).
 - Upload slots of recording threads that end are given back.
 
-### A living window, Leonida Menu, mod signs
-
-**New**
-
-- Glass: the window's background is alive. Aurora, a neon grid and the city's lights follow the time of day and lean with the pointer.
-- Glass sidebar: a glass dock that slides between pages and casts its shadow on the page, with a tip in its free room.
-- Play: a dashboard with your play time in 3D, lit by the sun or the night, with Resume and your recent runs.
-- Welcome back: a short reel with your name, lit by the window's lights, and a tip each time.
-- Tools > Problems: one zip of your logs with your name, paths and email taken out, ready to send.
-- Mods: each library mod carries a sign from a scan in a copy sandbox: Checked, Warning, Tool, Nothing to install or Not tested. Point at the sign for what was found.
-- Leonida Menu (its own DLL in mods): opens on Pause, not F4, so it never clashes with Kerosene or the overlay. Numpad 7, 1 and 5 (Num Lock on) stand in for Home, End and F2. Its menu text still says F4.
-
-**Fixed**
-
-- A black screen on some world loads (upstream fix).
-
-**Faster**
-
-- The game starts faster (upstream fix).
-- A check the renderer makes many times a frame no longer slows down as more threads make it.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `267e0325` | `ViceLarp-267e0325-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `267e0325` (CI) | `ViceLarp-267e0325-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `365e1f54` | `ViceLarp-365e1f54-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `365e1f54` (CI) | `ViceLarp-365e1f54-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -102,6 +91,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-267e0325.zip` SHA-256: `522e8fccd23623b3cc32fdd9485ab0e2df6b43d63ba29e4ba9b478ec1f95f6e4`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-267e0325.zip -Algorithm SHA256`.
+`ViceLarp-365e1f54.zip` SHA-256: `db12a137c2e3ade866c46f4acc1390a0e656e2d83ea2099327e3920782a19e2a`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-365e1f54.zip -Algorithm SHA256`.
 
