@@ -1,9 +1,21 @@
-# ViceLarp 2.0.0-amd, build `365e1f54`
+# ViceLarp 2.0.0-amd, build `452911ed`
 
-**New install:** download `ViceLarp-365e1f54.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-452911ed.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### Tidier Glass rows: mods, empty lists, Ultra+
+
+**Better**
+
+- Mods, Your mods (Glass): each installed mod is a row like the rest of Glass, its switch at the right, and says whether it loads with the game and from which folder (or that it is off and kept as .off).
+- Mods, Your mods (Glass): Kerosene, GG Extras and Installed mods are rows too, each with its button at the right (Reinstall, Add GG Extras, Rescan, Open folder) and one line on what is in and on.
+- Graphics (Glass): Ultra+ is a row like the others, saying it is switched in F10. Tools: Back up now and Open backups line up with the row they act on.
+
+**Fixed**
+
+- Glass: a list with nothing in it yet (No run kept yet, Nothing learned yet, Time one run, No stutter map) lines up with the rows beside it, and its last line is no longer cut off at the bottom.
 
 ### What changed since your last good run
 
@@ -59,30 +71,12 @@
 
 - Saving no longer stops the game while the save is written: the game hands it over and goes on, and it is written in the background, in order. When the game quits, it waits for the save first, so the last save is kept.
 
-### Smoother sound, steady night windows
-
-**New**
-
-- Tools, Updates: Go back. Puts back the build before this one (the zip kept in updates\), checked like an update, in two clicks. Your cache, saves and settings stay as they are.
-
-**Fixed**
-
-- Sound decoding moved off the game's own audio thread, which held it up and is heard as crackling while driving. Decoding now runs on its own threads, as on the console (from larp-amd).
-- Building windows at night no longer flicker on and off (from larp-amd and LarpCity).
-- A save that changes size while it is read is refused, not loaded half-written (LarpCity).
-- Two rare sound decoding errors at the loudest steps (a sign flipped, a step counted twice) (LarpCity).
-- A map drag let go outside the window stops at the next move.
-- Controller haptics come back after the pad reconnects, with no stale frame from before (LarpCity).
-- The health heart beside the radar is no longer drawn as part of the radar (LarpCity).
-- Two rare GPU crashes: a copy read after its source was let go, and a missing buffer for the ray-tracing index count (LarpCity).
-- Upload slots of recording threads that end are given back.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `365e1f54` | `ViceLarp-365e1f54-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `365e1f54` (CI) | `ViceLarp-365e1f54-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `452911ed` | `ViceLarp-452911ed-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `452911ed` (CI) | `ViceLarp-452911ed-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -91,6 +85,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-365e1f54.zip` SHA-256: `db12a137c2e3ade866c46f4acc1390a0e656e2d83ea2099327e3920782a19e2a`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-365e1f54.zip -Algorithm SHA256`.
+`ViceLarp-452911ed.zip` SHA-256: `00b006888eeca78720fe576f9fed291b4dff13f029844bff3314727a94306847`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-452911ed.zip -Algorithm SHA256`.
 
