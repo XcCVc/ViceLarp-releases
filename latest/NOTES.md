@@ -1,9 +1,23 @@
-# ViceLarp 2.0.0-amd, build `98cf7019`
+# ViceLarp 2.0.0-amd, build `feb6cb0b`
 
-**New install:** download `ViceLarp-98cf7019.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-feb6cb0b.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### 2K output by default, fewer stutters in busy chases
+
+**Faster**
+
+- 2K by default: on a 2560 x 1440 or 1920 x 1080 screen (Series X, 16 GB cards) the game now outputs at the screen's own size, not 4K squeezed down. FSR, frame generation and the post passes work on far fewer pixels, and tearing and VRR work again. The render size moves up a step so the picture keeps its detail (performance becomes ultra quality at 1440p). Done once, only where nothing else picked a resolution. Graphics > Resolution > Game default puts it all back.
+- When the game lets go of many textures at once (a fast drive or a chase), they are freed on the background thread again, as in the builds before the December update. Since the update only 64 at a time went there, and the rest were freed on the game's own threads, mid-frame.
+- AMD cards keep emptied texture memory for a moment instead of handing it straight back, so streaming no longer makes and frees 64 MB blocks over and over while you drive. Intel cards already did this.
+- Textures that streamed out are kept for a quick return: up to 1 GB on a 16 GB card (512 MB before), so driving back past them reads them from the card again. Nothing looks different. Smaller cards keep what they kept.
+- Busy scenes ran out of room for the GPU's change checks (1,024 slots, 1 MB of results), which made the next frame wait for every frame in flight. Both are larger now (4,096 slots, 16 MB).
+
+**Fixed**
+
+- Series S at 1920 x 1080 or 2560 x 1440 with the render size at native or ultra quality (the boot crash at the start screens) now starts at quality, however it was picked.
 
 ### Arabic game text is back, and shader prep tells the truth
 
@@ -39,18 +53,12 @@
 
 - In game, F10: when frame generation makes more frames than your screen shows (a 144 fps cap with 2x on a 165 Hz screen makes 288), the Frame generation line now says so, and that a lower frame-rate cap or multiplier fits. The launcher already warned before you start; now the menu does too while you change it in game. In all 12 languages.
 
-### Runs opens on what to try next
-
-**Better**
-
-- Runs (Glass look): once you have runs, the page opens on What to try next and Compare runs, then your kept runs. Cards still waiting for a run (Find my best settings with no benchmark yet, an empty Stutter map, nothing learned yet) move under them. A Test my PC run under way stays on top, and a card that has something to show moves up with the others.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `98cf7019` | `ViceLarp-98cf7019-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `98cf7019` (CI) | `ViceLarp-98cf7019-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `feb6cb0b` | `ViceLarp-feb6cb0b-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `feb6cb0b` (CI) | `ViceLarp-feb6cb0b-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -59,6 +67,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-98cf7019.zip` SHA-256: `e6822fb7c5d5501efcc0a08ec20d075355e4d9c50882c4cb836d693eaa44fce9`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-98cf7019.zip -Algorithm SHA256`.
+`ViceLarp-feb6cb0b.zip` SHA-256: `b4f3976e8343f4991f81166f3be81a48e80a2d87650523b9387109e7d402d23c`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-feb6cb0b.zip -Algorithm SHA256`.
 
