@@ -1,9 +1,15 @@
-# ViceLarp 2.0.0-amd, build `bc788b59`
+# ViceLarp 2.0.0-amd, build `cd32e65c`
 
-**New install:** download `ViceLarp-bc788b59.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-cd32e65c.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### FSR starts clean after a missed frame
+
+**Fixed**
+
+- FSR (3.1 and 4): after a frame it could not upscale (a resource not ready, or the upscaler refused one), the next frame blended the old history as if nothing was missed, which can leave a short smear or ghost. It now starts that frame clean, as DLSS already did. Frames that go through as normal are unchanged.
 
 ### No hidden 60 fps cap, a quieter shader fill on AMD
 
@@ -56,18 +62,12 @@
 - Runs (Glass look): What each setting costs here says which runs it learns from under a How it learns line you can open, like the other Runs cards, instead of only in a note under the pointer, so a controller reaches it too.
 - Controls (Glass look): the Menus and hotkeys list now lines up with the Playing keys above it.
 
-### Graphics opens on what you use
-
-**Better**
-
-- Graphics (Glass look): on a card with more than 6 GB of its own memory, Potato mode moves from the top of the page to its foot, so Display and Frame rate come right under Profile. On a card it is made for, it stays on top. Picking Potato in Performance profile scrolls to it.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `bc788b59` | `ViceLarp-bc788b59-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `bc788b59` (CI) | `ViceLarp-bc788b59-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `cd32e65c` | `ViceLarp-cd32e65c-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `cd32e65c` (CI) | `ViceLarp-cd32e65c-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -76,6 +76,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-bc788b59.zip` SHA-256: `ea936f9f4fd749a9628208fc04589a6f8818719d4293722d86b7927e2c9c5268`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-bc788b59.zip -Algorithm SHA256`.
+`ViceLarp-cd32e65c.zip` SHA-256: `32a2425cf7c5817445bb950946bed7ccf1977b6520f0efed2d15ad75cb250f27`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-cd32e65c.zip -Algorithm SHA256`.
 
