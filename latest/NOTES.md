@@ -1,9 +1,24 @@
-# ViceLarp 2.0.0-amd, build `feb6cb0b`
+# ViceLarp 2.0.0-amd, build `bc788b59`
 
-**New install:** download `ViceLarp-feb6cb0b.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-bc788b59.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### No hidden 60 fps cap, a quieter shader fill on AMD
+
+**Fixed**
+
+- No more hidden 60 fps cap: with no frame-rate cap set anywhere (not in the launcher, not in F10, not in your own variables), the game held its own 60, so frame generation showed 120 at most. On a 16 GB card such a start now caps at your screen's rate, 120 at most, divided by frame generation's multiplier (165 Hz with 2x: 80, so 160 reach the screen). Done once. A cap you chose anywhere is never changed, nor is it done while F10's Hold my frame rate is on. Graphics > Frame-rate cap changes it, and F10 can too.
+
+**Faster**
+
+- AMD: the background shader fill after the game's start runs at the lowest priority every time. After some starts it ran level with the game's own streaming thread, so a fresh shader cache could slow loading in the first minutes.
+
+**Better**
+
+- On a 2K or 1080p screen the performance profiles say the render size they really set there (High FPS: Ultra quality at 2560 x 1440), not the 4K one.
+- The log's pipelines line says how many of the shaders made were the AMD background fill and how many threads are on it, and the start's line says how many compile threads stay in play. The fill's thread count in the log is the real one.
 
 ### 2K output by default, fewer stutters in busy chases
 
@@ -47,18 +62,12 @@
 
 - Graphics (Glass look): on a card with more than 6 GB of its own memory, Potato mode moves from the top of the page to its foot, so Display and Frame rate come right under Profile. On a card it is made for, it stays on top. Picking Potato in Performance profile scrolls to it.
 
-### F10 says when frame generation passes your screen
-
-**New**
-
-- In game, F10: when frame generation makes more frames than your screen shows (a 144 fps cap with 2x on a 165 Hz screen makes 288), the Frame generation line now says so, and that a lower frame-rate cap or multiplier fits. The launcher already warned before you start; now the menu does too while you change it in game. In all 12 languages.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `feb6cb0b` | `ViceLarp-feb6cb0b-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `feb6cb0b` (CI) | `ViceLarp-feb6cb0b-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `bc788b59` | `ViceLarp-bc788b59-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `bc788b59` (CI) | `ViceLarp-bc788b59-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -67,6 +76,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-feb6cb0b.zip` SHA-256: `b4f3976e8343f4991f81166f3be81a48e80a2d87650523b9387109e7d402d23c`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-feb6cb0b.zip -Algorithm SHA256`.
+`ViceLarp-bc788b59.zip` SHA-256: `ea936f9f4fd749a9628208fc04589a6f8818719d4293722d86b7927e2c9c5268`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-bc788b59.zip -Algorithm SHA256`.
 
