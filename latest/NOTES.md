@@ -1,9 +1,15 @@
-# ViceLarp 2.0.0-amd, build `f1092f2f`
+# ViceLarp 2.0.0-amd, build `f70e0b79`
 
-**New install:** download `ViceLarp-f1092f2f.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-f70e0b79.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### A report that says why a run was slow
+
+**Fixed**
+
+- Tools, Help, "Make a report" left out the game's own log: after a run that was slow but did not crash, the zip held only its averages. The last two runs' logs and their freezes are in it now, your details taken out.
 
 ### A new launcher, and sharp motion
 
@@ -92,27 +98,12 @@
 
 - FSR (3.1 and 4): after a frame it could not upscale (a resource not ready, or the upscaler refused one), the next frame blended the old history as if nothing was missed, which can leave a short smear or ghost. It now starts that frame clean, as DLSS already did. Frames that go through as normal are unchanged.
 
-### No hidden 60 fps cap, a quieter shader fill on AMD
-
-**Fixed**
-
-- No more hidden 60 fps cap: with no frame-rate cap set anywhere (not in the launcher, not in F10, not in your own variables), the game held its own 60, so frame generation showed 120 at most. On a 16 GB card such a start now caps at your screen's rate, 120 at most, divided by frame generation's multiplier (165 Hz with 2x: 80, so 160 reach the screen). Done once. A cap you chose anywhere is never changed, nor is it done while F10's Hold my frame rate is on. Graphics > Frame-rate cap changes it, and F10 can too.
-
-**Faster**
-
-- AMD: the background shader fill after the game's start runs at the lowest priority every time. After some starts it ran level with the game's own streaming thread, so a fresh shader cache could slow loading in the first minutes.
-
-**Better**
-
-- On a 2K or 1080p screen the performance profiles say the render size they really set there (High FPS: Ultra quality at 2560 x 1440), not the 4K one.
-- The log's pipelines line says how many of the shaders made were the AMD background fill and how many threads are on it, and the start's line says how many compile threads stay in play. The fill's thread count in the log is the real one.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `f1092f2f` | `ViceLarp-f1092f2f-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `f1092f2f` (CI) | `ViceLarp-f1092f2f-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `f70e0b79` | `ViceLarp-f70e0b79-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `f70e0b79` (CI) | `ViceLarp-f70e0b79-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -121,6 +112,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-f1092f2f.zip` SHA-256: `00b80712cce4961a12682b76ed11b0c7e3d858fb658abb8207fe7fc32d2a15ae`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-f1092f2f.zip -Algorithm SHA256`.
+`ViceLarp-f70e0b79.zip` SHA-256: `3d229f62476433133e32ee63134ab9dced27ac66482dc9e7c9557f656f482537`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-f70e0b79.zip -Algorithm SHA256`.
 
