@@ -1,9 +1,19 @@
-# ViceLarp 2.0.0-amd, build `e48913e4`
+# ViceLarp 2.0.0-amd, build `0e74f520`
 
-**New install:** download `ViceLarp-e48913e4.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-0e74f520.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** Tools, Updates, Check GitHub finds this build. One click downloads it, checks every file and installs it; your saves, settings and cache stay as they are.
 
 ## What's new
+
+### Cleaner in-between frames, and mods that say Update
+
+**New**
+
+- Mods says "Update" on a mod that came with an older ViceLarp and has changed since. One click puts the new one in, on or off as yours is. Before, an old copy stayed and nothing said so: if you installed GG Police before 2.0, press Update there.
+
+**Better**
+
+- Frame generation 3x to 6x on AMD: turning the camera no longer shows thin lines in walls and a narrow strip at the sides of the picture, and the edges of people, cars and posts are cleaner. Measured on drawn scenes, where it takes no longer than before; not in the game yet.
 
 ### Police 2.0, lighter ray tracing, better in-between frames
 
@@ -95,34 +105,12 @@
 
 - F10 and the launcher's Graphics page show the options most players need, and any other one you have changed. "Show every option" (F10: Display, Menu; the launcher: the end of the Graphics page) brings the rest back.
 
-### Even frame pacing, steadier frame generation, options that work
-
-**Fixed**
-
-- Even pacing (the launcher toggle, the Frame Gen profile, the advice card and Autopilot) only timed when a frame began, not when it reached the screen: after a late frame the next one could still come 14 ms later, the judder it was meant to stop. It now spaces the frames as they reach the screen, and a frame a little late no longer lets the next one come early.
-- Hold my frame rate (F10) never saw the spare time slept before a present, so grass and object detail it lowered in a busy scene did not come back. It now sees the whole frame's spare time.
-- Frame generation at 4x to 6x showed its pictures short, short, short, long (6.9, 6.9, 6.9 and 12.5 ms at 30 fps and 4x). Every picture is now a whole step apart, as at 2x and 3x.
-- After one hitch (a 100 ms frame), frame generation spaced the next frames too short and let the game's own pictures go. One hitch no longer moves the spacing, and a frame rate that goes up is followed at once.
-- Frame generation on async compute sent its pictures too late from 72 fps up, and both were let go. It now keeps to the frame.
-- MVFG (3x to 6x on any card) moved the minimap and wanted stars with the scene. It now generates from the picture without the HUD and puts the HUD back still, as DittoSR does.
-- Launcher: adaptive triggers Off really turns the trigger effects off.
-- Launcher: HDR10 Off now turns off HDR that was turned on in F10, and HDR turned on in F10 shows as on in the launcher. If HDR ran on for you before, it stays on.
-- Launcher: a mod that can't be switched on or off says why, instead of nothing happening.
-- Launcher: shader prep waits while the game runs, also when it was started without the launcher.
-- Launcher: what you change in F10 in a game started without the launcher, or in a mod hunt round, is kept at the next Play instead of written over.
-- Graphics (Glass look): the frame generation past-the-screen warning counts no cap as the game's own 60.
-
-**Faster**
-
-- Less CPU work per draw where many new materials stream in (a city chase): bound render targets were noted again for every new texture. Same on every card.
-- Turning on the frame-time log, the mod menu, mods off, HDR10 or a texture detail step no longer makes the next start describe every pipeline again.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `e48913e4` | `ViceLarp-e48913e4-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `e48913e4` (CI) | `ViceLarp-e48913e4-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `0e74f520` | `ViceLarp-0e74f520-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `0e74f520` (CI) | `ViceLarp-0e74f520-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -131,6 +119,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-e48913e4.zip` SHA-256: `863dcb17446f79a365a2c6e0f3fa95f1067036a2e8d55c520a45128a0f56dea1`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-e48913e4.zip -Algorithm SHA256`.
+`ViceLarp-0e74f520.zip` SHA-256: `2cf7523a3da8321837ae76b3db81b6fd9d060d8e6ba427a5a33d1ed04654ca53`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-0e74f520.zip -Algorithm SHA256`.
 
