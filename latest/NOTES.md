@@ -1,9 +1,68 @@
-# ViceLarp 2.0.0-amd, build `06f90c74`
+# ViceLarp 2.0.0-amd, build `f1092f2f`
 
-**New install:** download `ViceLarp-06f90c74.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-f1092f2f.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
 
 ## What's new
+
+### A new launcher, and sharp motion
+
+**New**
+
+- Play fills the window: the city, one big Play button, your checks in a strip along the foot, and what the next start will look like beside it.
+- Controls: your keyboard and mouse, drawn. Drag a word to another key, or click a key and press the new one; a taken key swaps. With a controller you see it live, set each stick's dead zone and curve by dragging, and Fix drift does it for you. Undo steps back, and your controls.ini from before is kept as controls.ini.bak.
+- The launcher works with an Xbox controller: the D-pad moves, A picks, B goes back, LB and RB turn the page, Menu starts the game. The page follows what you move to.
+- Graphics shows your picture's path: what the game draws, what it is scaled to, the frames with frame generation, and what your screen can show of them.
+- Runs is one dashboard: pick a run at the left and see its figures against the run before, its hitches over time, and what to try next.
+- Mods is one list with a search, and everything about the picked mod beside it.
+- Motion blur is a switch on Graphics, and starts off: at a high frame rate the game's own blur only smears the picture. If you had turned it on in F10, it stays on. Turn it back on any time.
+- GG Police (off until you turn it on in Mods). Not yet tried in a real game run: turn it off if anything looks wrong.
+- Mods: "Add a mod file you downloaded…" copies a mod you got from a site into quarantine, looks at it, and installs it on trial. A file that already loads, or is a program in disguise, is refused.
+- Language: fifteen more Arabic font families, thirty in four groups. The game loads only the family you picked. The letters' weight, a stronger dark edge, and speaker names above the line are new options.
+
+**Better**
+
+- Autopilot has one switch, off; the screen fit, frame-rate cap, first profile and shader prep while away now ask first. Settings from older builds that did act alone are turned off once, and the launcher says so. Two things still act alone before a start, and say so: a render size Series S has no memory for is lowered, as the game would crash; and once the output was fitted to your screen, picking another console or "Game default" gives your render size back.
+- Fewer options in sight. "Show advanced options" at the foot of a page brings back the rest, and a row with a value of yours always shows.
+- Play asks before starting the game's own Safe Mode after a run that did not close, at the top of the page.
+- While Play waits for the shaders, it says so with how far they are, and Skip this time or Cancel beside it.
+- A mod on trial that crashes the game: the launcher offers to turn it off and give your saves back, instead of doing it.
+- The launcher moves only while you use it, then rests and draws nothing.
+- Graphics is four short sections, with one row for the profile that suits your PC. Hold my frame rate asks before it turns on.
+- Leaving one of the launcher's mod profiles gives you back your own frame cap, render size and intro, and the note says which settings changed.
+- Crash report zips: the newest three are kept in logs.
+
+**Faster**
+
+- After Stop, or a crash after the first five minutes, the next start kept its settings but built a second list of shaders, so the start after it was slow again. It now keeps the list it has.
+- A Safe start no longer writes over the shader list of normal starts.
+- Two of the game's passes asked for more GPU work groups in one go than Direct3D 12 allows (the trail map always, the haze at large sizes); they now run in parts. (Port of skuza-oss/vodka#4224 by @Vukolak, @CoverRat and @mirjomi.)
+- A normal build no longer takes two locks for every placed texture view only to count it. (From Vodka 7d50450, adapted from #3592 by @Davery239.)
+
+**Fixed**
+
+- Smearing on quick turns: when the camera turned fast, the game told FSR and frame generation a much shorter move than the real one, so people and edges broke up. They now get the whole move. (Found by SASKOMANDO; from skuza-oss/vodka 0.5.3.)
+- An update of a mod that fails puts the old mod back.
+- Putting back a settings backup, or the settings of your last good run, was undone at the next Play when F10's file held other values.
+- With the launcher minimized while the game ran, closing it from the taskbar was not refused, and it did not come back when the game ended.
+- Up and Down in the sidebar moved two pages at once.
+- About: words were printed over other words.
+- GG Extras: after a character switch, "Put back my weapons" gave you the other one's weapons. Each character has their own now.
+
+### F10 and the launcher agree, the map key, fewer driver hangs
+
+**Fixed**
+
+- The launcher's options no longer lock their rows in F10. Both now keep the same values: what you pick in the launcher shows in F10, and what you change in F10 is what the launcher shows after the game closes.
+- After a crash the next start turned frame generation and the mods off by itself, and nothing said so. That now happens only after a crash in the first five minutes, and the launcher says it while the game runs.
+- The map key opens the map where the game's Controller setting gives View another action: it goes through the pause menu's Map.
+- Changing the render size with the card nearly full could hang the graphics driver and end the game. The new render targets now share memory when the card has no room for them.
+- F10's Performance, Ultra+ and Potato rows said On after other values had replaced all of theirs.
+- Arabic messages longer than one line showed their lines in the wrong order.
+
+**Better**
+
+- F10 and the launcher's Graphics page show the options most players need, and any other one you have changed. "Show every option" (F10: Display, Menu; the launcher: the end of the Graphics page) brings the rest back.
 
 ### Even frame pacing, steadier frame generation, options that work
 
@@ -48,40 +107,12 @@
 - On a 2K or 1080p screen the performance profiles say the render size they really set there (High FPS: Ultra quality at 2560 x 1440), not the 4K one.
 - The log's pipelines line says how many of the shaders made were the AMD background fill and how many threads are on it, and the start's line says how many compile threads stay in play. The fill's thread count in the log is the real one.
 
-### 2K output by default, fewer stutters in busy chases
-
-**Faster**
-
-- 2K by default: on a 2560 x 1440 or 1920 x 1080 screen (Series X, 16 GB cards) the game now outputs at the screen's own size, not 4K squeezed down. FSR, frame generation and the post passes work on far fewer pixels, and tearing and VRR work again. The render size moves up a step so the picture keeps its detail (performance becomes ultra quality at 1440p). Done once, only where nothing else picked a resolution. Graphics > Resolution > Game default puts it all back.
-- When the game lets go of many textures at once (a fast drive or a chase), they are freed on the background thread again, as in the builds before the December update. Since the update only 64 at a time went there, and the rest were freed on the game's own threads, mid-frame.
-- AMD cards keep emptied texture memory for a moment instead of handing it straight back, so streaming no longer makes and frees 64 MB blocks over and over while you drive. Intel cards already did this.
-- Textures that streamed out are kept for a quick return: up to 1 GB on a 16 GB card (512 MB before), so driving back past them reads them from the card again. Nothing looks different. Smaller cards keep what they kept.
-- Busy scenes ran out of room for the GPU's change checks (1,024 slots, 1 MB of results), which made the next frame wait for every frame in flight. Both are larger now (4,096 slots, 16 MB).
-
-**Fixed**
-
-- Series S at 1920 x 1080 or 2560 x 1440 with the render size at native or ultra quality (the boot crash at the start screens) now starts at quality, however it was picked.
-
-### Arabic game text is back, and shader prep tells the truth
-
-**Fixed**
-
-- Arabic game text: with an Arabic choice picked, the game stayed in English since the December update. The pause menu's new Settings PC row hooks the same text lookup and went in first, so the Arabic hook found changed code and stood aside. Now the two share it, and the pause row shows the Arabic word for settings too.
-- Shader prep: "is its disk full?" no longer shows when a shader simply cannot be translated. Those count as failed, with the real reason in the log; a write that fails says the disk's own error.
-- Shader prep: when it ran fast, translations that did not fit the cache's write queue were dropped before they reached the disk (in a test of 3,200, only 702 were kept), so the game made them again the first time it drew them: short stutters early in a session. Prep now waits for room and keeps every one. Run Shader prep once after this update to fill the cache.
-- In game too: a translation that met a full write queue was thrown away, so the next start translated it again (a stutter in the same place every session, worst after clearing the cache). It is now written by the thread that made it, as the older builds always did.
-
-**Faster**
-
-- Back to the steadier pacing of the builds before the December update, where the update had changed it: the clean-up of upload copies runs every 5 s again instead of every second (it holds a lock the frame needs), and upload memory on Windows is in the PC's memory again instead of the card's, leaving the card's for the game's textures.
-- The 30 fps cap for a game in the back now waits for another program to come in front: a window of the game's own taking focus no longer slows it.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `06f90c74` | `ViceLarp-06f90c74-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `06f90c74` (CI) | `ViceLarp-06f90c74-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `f1092f2f` | `ViceLarp-f1092f2f-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `f1092f2f` (CI) | `ViceLarp-f1092f2f-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -90,6 +121,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-06f90c74.zip` SHA-256: `cfac5664d7a5cfc856673ec81d2b3e27554d2985de0f553994c78cd5f99868f7`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-06f90c74.zip -Algorithm SHA256`.
+`ViceLarp-f1092f2f.zip` SHA-256: `00b80712cce4961a12682b76ed11b0c7e3d858fb658abb8207fe7fc32d2a15ae`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-f1092f2f.zip -Algorithm SHA256`.
 

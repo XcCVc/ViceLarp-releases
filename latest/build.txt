@@ -1,4 +1,4 @@
 product=ViceLarp
 version=2.0.0-amd
-commit=06f90c74dc3550b5140967649306711b002b5460
-time=1797519219
+commit=f1092f2fc91e141bc1ea8c7ec8e62018a8c9bdb7
+time=1797898146
