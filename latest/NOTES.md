@@ -1,9 +1,20 @@
-# ViceLarp 2.0.0-amd, build `0e74f520`
+# ViceLarp 2.0.0-amd, build `b01d72ac`
 
-**New install:** download `ViceLarp-0e74f520.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-b01d72ac.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** Tools, Updates, Check GitHub finds this build. One click downloads it, checks every file and installs it; your saves, settings and cache stay as they are.
 
 ## What's new
+
+### Old graphics cards: told before Play, and one option
+
+**New**
+
+- ViceLarp asks the graphics card before the first Play whether it can run the game, and says so on the Play page. Before, the game just closed with exit code 78. Play still works: the check never blocks it.
+- Graphics, Start-up, "Old graphics card" (off): starts the game on a card with no ray tracing, such as a GTX 1650. Dark places stay too dark, and it may freeze or crash: it has not been tested on such a card. It does not help an RX 500, RX 5000, Vega or GTX 10, which lack more than that.
+
+**Better**
+
+- After exit code 78 the launcher tells an old card, an old driver and a card that is fine but failed to start apart, and says what to do.
 
 ### Cleaner in-between frames, and mods that say Update
 
@@ -90,27 +101,12 @@
 - About: words were printed over other words.
 - GG Extras: after a character switch, "Put back my weapons" gave you the other one's weapons. Each character has their own now.
 
-### F10 and the launcher agree, the map key, fewer driver hangs
-
-**Fixed**
-
-- The launcher's options no longer lock their rows in F10. Both now keep the same values: what you pick in the launcher shows in F10, and what you change in F10 is what the launcher shows after the game closes.
-- After a crash the next start turned frame generation and the mods off by itself, and nothing said so. That now happens only after a crash in the first five minutes, and the launcher says it while the game runs.
-- The map key opens the map where the game's Controller setting gives View another action: it goes through the pause menu's Map.
-- Changing the render size with the card nearly full could hang the graphics driver and end the game. The new render targets now share memory when the card has no room for them.
-- F10's Performance, Ultra+ and Potato rows said On after other values had replaced all of theirs.
-- Arabic messages longer than one line showed their lines in the wrong order.
-
-**Better**
-
-- F10 and the launcher's Graphics page show the options most players need, and any other one you have changed. "Show every option" (F10: Display, Menu; the launcher: the end of the Graphics page) brings the rest back.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `0e74f520` | `ViceLarp-0e74f520-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `0e74f520` (CI) | `ViceLarp-0e74f520-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `b01d72ac` | `ViceLarp-b01d72ac-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `b01d72ac` (CI) | `ViceLarp-b01d72ac-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -119,6 +115,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-0e74f520.zip` SHA-256: `2cf7523a3da8321837ae76b3db81b6fd9d060d8e6ba427a5a33d1ed04654ca53`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-0e74f520.zip -Algorithm SHA256`.
+`ViceLarp-b01d72ac.zip` SHA-256: `e00c39685170b79a8b2bfe9195f52e7926487e0fe73da3b16b5a098be6a7f4c1`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-b01d72ac.zip -Algorithm SHA256`.
 
