@@ -1,9 +1,34 @@
-# ViceLarp 2.0.0-amd, build `f70e0b79`
+# ViceLarp 2.0.0-amd, build `e48913e4`
 
-**New install:** download `ViceLarp-f70e0b79.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
-**Already on ViceLarp:** the launcher finds this build by itself (Tools, Updates), downloads it, checks it and offers it.
+**New install:** download `ViceLarp-e48913e4.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**Already on ViceLarp:** Tools, Updates, Check GitHub finds this build. One click downloads it, checks every file and installs it; your saves, settings and cache stay as they are.
 
 ## What's new
+
+### Police 2.0, lighter ray tracing, better in-between frames
+
+**New**
+
+- GG Police 2.0: stop anyone on the street, search them, check their ID, take their gun, arrest, fine or warn them, tell a driver out of a vehicle, and take callouts, with animations and sounds. A prompt at the top of the screen says what the next press does: Y and N, or RB + D-pad right and RB + X. The guns and cash you find are what they really carry.
+- It stays off until you turn the mod on in Mods, and "On duty" is off at every start. Handcuffs are a switch of their own, off: nobody has tried them in this build yet. If anything looks wrong, turn the mod off.
+
+**Better**
+
+- Frame generation 3x to 6x on AMD: the pictures in between are much nearer to the true ones, above all when you turn, where walls and windows were shown twice. A sight's dot in the middle stays sharp.
+- Frame generation: the pictures come at more even steps. That costs under 1 ms of delay in most cases.
+
+**Faster**
+
+- Ray tracing: turning the camera fast and driving bring many small jobs at once, and each now costs the game much less time. Its memory stays ready while your card has room, and is given back in small steps.
+- New textures: the thread that shows your frames no longer waits for pictures that the others have not started on.
+- Streaming: less copying in memory while the world loads around you.
+
+**Fixed**
+
+- Ray tracing on AMD cards: 13 shaders read what a ray hit even where it hit nothing. The first start after this update makes them again, once, and takes a little longer.
+- Frame generation: after a cut or a loading screen the same picture was shown again and counted as a new one. Now it is shown once, so the rate on the screen can dip for a moment there.
+- F10 says when no frames are being generated, and when it failed.
+- A freeze's record in freezes.txt says what ray tracing did in it.
 
 ### A report that says why a run was slow
 
@@ -92,18 +117,12 @@
 - Less CPU work per draw where many new materials stream in (a city chase): bound render targets were noted again for every new texture. Same on every card.
 - Turning on the frame-time log, the mod menu, mods off, HDR10 or a texture detail step no longer makes the next start describe every pipeline again.
 
-### FSR starts clean after a missed frame
-
-**Fixed**
-
-- FSR (3.1 and 4): after a frame it could not upscale (a resource not ready, or the upscaler refused one), the next frame blended the old history as if nothing was missed, which can leave a short smear or ghost. It now starts that frame clean, as DLSS already did. Frames that go through as normal are unchanged.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `f70e0b79` | `ViceLarp-f70e0b79-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `f70e0b79` (CI) | `ViceLarp-f70e0b79-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `e48913e4` | `ViceLarp-e48913e4-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `e48913e4` (CI) | `ViceLarp-e48913e4-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -112,6 +131,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-f70e0b79.zip` SHA-256: `3d229f62476433133e32ee63134ab9dced27ac66482dc9e7c9557f656f482537`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-f70e0b79.zip -Algorithm SHA256`.
+`ViceLarp-e48913e4.zip` SHA-256: `863dcb17446f79a365a2c6e0f3fa95f1067036a2e8d55c520a45128a0f56dea1`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-e48913e4.zip -Algorithm SHA256`.
 
