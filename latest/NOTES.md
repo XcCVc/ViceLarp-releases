@@ -1,9 +1,26 @@
-# ViceLarp 2.0.0-amd, build `bb5cff02`
+# ViceLarp 2.0.0-amd, build `df9a79da`
 
-**New install:** download `ViceLarp-bb5cff02.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-df9a79da.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** Tools, Updates, Check GitHub finds this build. One click downloads it, checks every file and installs it; your saves, settings and cache stay as they are.
 
 ## What's new
+
+### ViceLarp updates by itself now
+
+**New**
+
+- No more Check GitHub and Install. When a new build is out, ViceLarp downloads it, checks it, puts it in and opens again by itself.
+- Never while you play. If a build comes out during a session, it goes in after you close the game.
+- Your saves, settings, mods and shaders stay, as with every update.
+- Want to choose yourself? Tools, Updates, New builds on GitHub. If you had it off, it stays off.
+
+**Better**
+
+- Go back keeps the older build: the one you left does not come back by itself. The next new one does.
+
+**Fixed**
+
+- Downloads (updates, mods, runtimes) could stop with "Get-FileHash is not recognized" when ViceLarp was started from PowerShell 7.
 
 ### See what your graphics card spends each frame on
 
@@ -53,29 +70,12 @@
 
 - The same box asked everyone for a GitHub token. Only ViceLarp's owner needs one, and it says so now. Leave it empty.
 
-### Cleaner made frames, and two picture bugs fixed
-
-**Better**
-
-- MVFG frame generation: turning wheels keep their shape in the made frames, what you see through a fence is a little clearer, and so is a turn right after a cut. No scene of our picture test got worse as a whole; a few spots at a wheel's edge are less exact.
-
-**Faster**
-
-- MVFG makes its frames with about 15% less work at 2560x1440 and 2x, in our picture test, which runs without a real card. That is on top of the last update.
-- Where the graphics card writes to very many small places at once, a frame takes the processor 16 to 19% less time with 1,000 places and 4% less with 300, in our test on a Windows PC. With few places nothing changes. How many your game has in a busy scene is not measured yet.
-
-**Fixed**
-
-- When the graphics card finished its work at an unlucky moment, a frame could be drawn with data that was one step old. Two such cases are closed.
-- When a piece of work finished just as it was being looked at, the game waited for all the card's work, for nothing. It no longer does.
-- The game stood still for a moment the first time MVFG was used, also when you turned it on while playing. It gets ready in the background now, and the game goes on with its own frames until then.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `bb5cff02` | `ViceLarp-bb5cff02-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `bb5cff02` (CI) | `ViceLarp-bb5cff02-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `df9a79da` | `ViceLarp-df9a79da-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `df9a79da` (CI) | `ViceLarp-df9a79da-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -84,6 +84,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-bb5cff02.zip` SHA-256: `c03d6c3b99d5517bb6377367881bc8c63c1058a1b3706e82046d3d3d87fa3144`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-bb5cff02.zip -Algorithm SHA256`.
+`ViceLarp-df9a79da.zip` SHA-256: `7406f56e23ae44b5f4ca0db01f7112da71930d3ab5b8b5935290e2ca2f928a54`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-df9a79da.zip -Algorithm SHA256`.
 
