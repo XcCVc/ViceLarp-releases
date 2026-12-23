@@ -1,9 +1,19 @@
-# ViceLarp 2.0.0-amd, build `6ef699c9`
+# ViceLarp 2.0.0-amd, build `8a480a41`
 
-**New install:** download `ViceLarp-6ef699c9.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-8a480a41.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** Tools, Updates, Check GitHub finds this build. One click downloads it, checks every file and installs it; your saves, settings and cache stay as they are.
 
 ## What's new
+
+### Old graphics cards: the card stops far less often
+
+**Faster**
+
+- With Old graphics card on, a card like the RX 580 stopped to wait about 3,800 times a frame. In a player's report that was a good part of its time. Most of those waits came from things drawn one by one that can go together, and now they do: in our test 72 waits became 7, with the same picture. Not timed on a real card of that kind yet.
+
+**Better**
+
+- Nothing changes for newer cards.
 
 ### Old graphics cards: a fix for the black world
 
@@ -69,25 +79,12 @@
 
 - The Runs page ran past the right edge of a smaller window.
 
-### To try: the game on an RX 580 and other old cards
-
-**New**
-
-- Graphics, Start-up, "Old graphics card" (off) now also covers cards with no mesh shaders, such as an RX 580: ViceLarp does that work with plain draws there. The Play page says whether the option can help your card.
-- It is new and has not been tried on such a card: it may be slow, show wrong pictures, freeze or crash. There is no ray tracing on those cards, so dark places stay too dark.
-
-**Better**
-
-- When the game stops because of the graphics card, it says whether "Old graphics card" would start it, and the launcher then points to it.
-- Graphics, "Recommended for this PC" says Potato on a card that needs the option.
-- A card that has these features is drawn as before. The first start after this update prepares part of the shaders' list once more.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `6ef699c9` | `ViceLarp-6ef699c9-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `6ef699c9` (CI) | `ViceLarp-6ef699c9-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `8a480a41` | `ViceLarp-8a480a41-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `8a480a41` (CI) | `ViceLarp-8a480a41-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -96,6 +93,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-6ef699c9.zip` SHA-256: `39a4720cc871f73078283cef6f30369dea32c95aaeaa28ecc72af91d88c41dd5`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-6ef699c9.zip -Algorithm SHA256`.
+`ViceLarp-8a480a41.zip` SHA-256: `1d5ee8348cc2f78da35feb68e357e397881d340e95cd2f57cd1ea4cd77b7b0d0`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-8a480a41.zip -Algorithm SHA256`.
 
