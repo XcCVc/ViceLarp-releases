@@ -1,9 +1,20 @@
-# ViceLarp 2.0.0-amd, build `962f2a55`
+# ViceLarp 2.0.0-amd, build `6ef699c9`
 
-**New install:** download `ViceLarp-962f2a55.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-6ef699c9.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** Tools, Updates, Check GitHub finds this build. One click downloads it, checks every file and installs it; your saves, settings and cache stay as they are.
 
 ## What's new
+
+### Old graphics cards: a fix for the black world
+
+**Fixed**
+
+- With Old graphics card on, a card like the RX 580 showed the menus over a black world. Windows refused about 900 of the game's shaders there: the card works in groups of 64, and they ask for groups of 32. They are made to fit now. We have no such card to try it on. If something is still missing, make a report: it now says why.
+- Tools, Updates said "Not reachable" while a new build was going online. It now says that, and to try again in 5 minutes.
+
+**Better**
+
+- Nothing changes for newer cards. Your shaders stay as they are.
 
 ### Sending your problems is one button now
 
@@ -71,19 +82,12 @@
 - Graphics, "Recommended for this PC" says Potato on a card that needs the option.
 - A card that has these features is drawn as before. The first start after this update prepares part of the shaders' list once more.
 
-### One clear message on a card that can't run the game
-
-**Better**
-
-- On a graphics card that can't run the game, the launcher no longer tries to check or prepare shaders and then shows "larp.exe ended with code 78" twice. The Play page says once what is wrong, and the Shaders card says there is nothing to prepare. Cards that run the game are not affected.
-- Where a card's answer is not known, code 78 is said in words.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `962f2a55` | `ViceLarp-962f2a55-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `962f2a55` (CI) | `ViceLarp-962f2a55-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `6ef699c9` | `ViceLarp-6ef699c9-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `6ef699c9` (CI) | `ViceLarp-6ef699c9-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -92,6 +96,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-962f2a55.zip` SHA-256: `3de86174b4ece2550a7207f55a82558e24f31cf809b8c72affec47c3e2fed661`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-962f2a55.zip -Algorithm SHA256`.
+`ViceLarp-6ef699c9.zip` SHA-256: `39a4720cc871f73078283cef6f30369dea32c95aaeaa28ecc72af91d88c41dd5`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-6ef699c9.zip -Algorithm SHA256`.
 
