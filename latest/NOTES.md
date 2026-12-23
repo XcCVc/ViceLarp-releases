@@ -1,9 +1,26 @@
-# ViceLarp 2.0.0-amd, build `52ffc3b7`
+# ViceLarp 2.0.0-amd, build `3030ae18`
 
-**New install:** download `ViceLarp-52ffc3b7.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-3030ae18.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** Tools, Updates, Check GitHub finds this build. One click downloads it, checks every file and installs it; your saves, settings and cache stay as they are.
 
 ## What's new
+
+### Cleaner made frames, and two picture bugs fixed
+
+**Better**
+
+- MVFG frame generation: turning wheels keep their shape in the made frames, what you see through a fence is a little clearer, and so is a turn right after a cut. No scene of our picture test got worse as a whole; a few spots at a wheel's edge are less exact.
+
+**Faster**
+
+- MVFG makes its frames with about 15% less work at 2560x1440 and 2x, in our picture test, which runs without a real card. That is on top of the last update.
+- Where the graphics card writes to very many small places at once, a frame takes the processor 16 to 19% less time with 1,000 places and 4% less with 300, in our test on a Windows PC. With few places nothing changes. How many your game has in a busy scene is not measured yet.
+
+**Fixed**
+
+- When the graphics card finished its work at an unlucky moment, a frame could be drawn with data that was one step old. Two such cases are closed.
+- When a piece of work finished just as it was being looked at, the game waited for all the card's work, for nothing. It no longer does.
+- The game stood still for a moment the first time MVFG was used, also when you turned it on while playing. It gets ready in the background now, and the game goes on with its own frames until then.
 
 ### Busy scenes ask much less of your processor
 
@@ -62,22 +79,12 @@
 
 - After exit code 78 the launcher tells an old card, an old driver and a card that is fine but failed to start apart, and says what to do.
 
-### Cleaner in-between frames, and mods that say Update
-
-**New**
-
-- Mods says "Update" on a mod that came with an older ViceLarp and has changed since. One click puts the new one in, on or off as yours is. Before, an old copy stayed and nothing said so: if you installed GG Police before 2.0, press Update there.
-
-**Better**
-
-- Frame generation 3x to 6x on AMD: turning the camera no longer shows thin lines in walls and a narrow strip at the sides of the picture, and the edges of people, cars and posts are cleaner. Measured on drawn scenes, where it takes no longer than before; not in the game yet.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `52ffc3b7` | `ViceLarp-52ffc3b7-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `52ffc3b7` (CI) | `ViceLarp-52ffc3b7-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `3030ae18` | `ViceLarp-3030ae18-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `3030ae18` (CI) | `ViceLarp-3030ae18-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -86,6 +93,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-52ffc3b7.zip` SHA-256: `0fb47b4856754e8ab7f9f759fb2e5569c8fad7edf70193d982cccf89001036ad`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-52ffc3b7.zip -Algorithm SHA256`.
+`ViceLarp-3030ae18.zip` SHA-256: `5a2a475f3daa8586d0de01eb3a96622408ba2f2fcfa7de0a18a2df93c5495ec0`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-3030ae18.zip -Algorithm SHA256`.
 
