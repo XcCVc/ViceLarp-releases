@@ -1,9 +1,48 @@
-# ViceLarp 2.0.0-amd, build `b6afdefd`
+# ViceLarp 2.0.0-amd, build `52ffc3b7`
 
-**New install:** download `ViceLarp-b6afdefd.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-52ffc3b7.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** Tools, Updates, Check GitHub finds this build. One click downloads it, checks every file and installs it; your saves, settings and cache stay as they are.
 
 ## What's new
+
+### Busy scenes ask much less of your processor
+
+**New**
+
+- Runs says when the frame rate sank and stayed low, such as "15 fps for 1 min 20 s at 12:31, usually 80", and what it was waiting for. Before, only single long frames were recorded, so a slow chase left no reason. Where it was the graphics card, one button times the next run.
+- Runs compares the newest build with the one before it on your PC, from your own runs. If the new one is slower, Play says so and Tools shows "Go back". Nothing is changed by itself.
+- RX 9070 and 9070 XT, on a screen of 120 Hz or more: a new install starts with FSR 4 and MVFG at 2x (80 fps cap, up to 160 on a 165 Hz screen). Already playing? Your settings stay as they are: Graphics, "Recommended for this PC", Apply sets it, with Undo. Made frames add a little delay.
+
+**Better**
+
+- MVFG frame generation: what you see through a fence no longer breaks up into strips in the made frames. No other scene of our picture test lost anything.
+- At 2560x1440 the launcher fills the window with larger text and controls. Your own text size still goes on top.
+- Play: the dark smudges over the city are gone.
+- What's New shows a long title in full, and Mods lists a mod's facts as names and values.
+
+**Faster**
+
+- Sending a crowded frame to the graphics card takes the processor about 60% less time. Getting such a frame ready and sent, start to end, took 11.5 ms and now takes 7.1 ms, in our heavy test on a Windows PC. The game gains less than that test, and most in busy scenes.
+- Getting a crowded frame's draws ready takes the processor about 15% less time, in our test on a Windows PC with 7,200 draws a frame. How much of that you see in the game depends on your PC.
+- On a PC with 32 GB of memory or more, the biggest bursts of loading no longer make their upload memory again each time: 13 ms a burst, now 0.06 ms, on a Windows test PC. It keeps up to 1.25 GB more memory, and gives it back when memory gets short. A 16 GB PC works as before.
+- MVFG makes the same frames with less work for the graphics card: 10 to 30% less time in our picture test, which runs without a real card.
+
+**Fixed**
+
+- The Runs page ran past the right edge of a smaller window.
+
+### To try: the game on an RX 580 and other old cards
+
+**New**
+
+- Graphics, Start-up, "Old graphics card" (off) now also covers cards with no mesh shaders, such as an RX 580: ViceLarp does that work with plain draws there. The Play page says whether the option can help your card.
+- It is new and has not been tried on such a card: it may be slow, show wrong pictures, freeze or crash. There is no ray tracing on those cards, so dark places stay too dark.
+
+**Better**
+
+- When the game stops because of the graphics card, it says whether "Old graphics card" would start it, and the launcher then points to it.
+- Graphics, "Recommended for this PC" says Potato on a card that needs the option.
+- A card that has these features is drawn as before. The first start after this update prepares part of the shaders' list once more.
 
 ### One clear message on a card that can't run the game
 
@@ -33,43 +72,12 @@
 
 - Frame generation 3x to 6x on AMD: turning the camera no longer shows thin lines in walls and a narrow strip at the sides of the picture, and the edges of people, cars and posts are cleaner. Measured on drawn scenes, where it takes no longer than before; not in the game yet.
 
-### Police 2.0, lighter ray tracing, better in-between frames
-
-**New**
-
-- GG Police 2.0: stop anyone on the street, search them, check their ID, take their gun, arrest, fine or warn them, tell a driver out of a vehicle, and take callouts, with animations and sounds. A prompt at the top of the screen says what the next press does: Y and N, or RB + D-pad right and RB + X. The guns and cash you find are what they really carry.
-- It stays off until you turn the mod on in Mods, and "On duty" is off at every start. Handcuffs are a switch of their own, off: nobody has tried them in this build yet. If anything looks wrong, turn the mod off.
-
-**Better**
-
-- Frame generation 3x to 6x on AMD: the pictures in between are much nearer to the true ones, above all when you turn, where walls and windows were shown twice. A sight's dot in the middle stays sharp.
-- Frame generation: the pictures come at more even steps. That costs under 1 ms of delay in most cases.
-
-**Faster**
-
-- Ray tracing: turning the camera fast and driving bring many small jobs at once, and each now costs the game much less time. Its memory stays ready while your card has room, and is given back in small steps.
-- New textures: the thread that shows your frames no longer waits for pictures that the others have not started on.
-- Streaming: less copying in memory while the world loads around you.
-
-**Fixed**
-
-- Ray tracing on AMD cards: 13 shaders read what a ray hit even where it hit nothing. The first start after this update makes them again, once, and takes a little longer.
-- Frame generation: after a cut or a loading screen the same picture was shown again and counted as a new one. Now it is shown once, so the rate on the screen can dip for a moment there.
-- F10 says when no frames are being generated, and when it failed.
-- A freeze's record in freezes.txt says what ray tracing did in it.
-
-### A report that says why a run was slow
-
-**Fixed**
-
-- Tools, Help, "Make a report" left out the game's own log: after a run that was slow but did not crash, the zip held only its averages. The last two runs' logs and their freezes are in it now, your details taken out.
-
 ## Built from
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `b6afdefd` | `ViceLarp-b6afdefd-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `b6afdefd` (CI) | `ViceLarp-b6afdefd-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `52ffc3b7` | `ViceLarp-52ffc3b7-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `52ffc3b7` (CI) | `ViceLarp-52ffc3b7-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -78,6 +86,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-b6afdefd.zip` SHA-256: `1f89904ca5b9f2049c1c080f4a4c2dcf06149510145f294d5c44713f3d4aaa63`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-b6afdefd.zip -Algorithm SHA256`.
+`ViceLarp-52ffc3b7.zip` SHA-256: `0fb47b4856754e8ab7f9f759fb2e5569c8fad7edf70193d982cccf89001036ad`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-52ffc3b7.zip -Algorithm SHA256`.
 
