@@ -1,6 +1,6 @@
-# ViceLarp 2.0.0-amd, build `6a25c97c`
+# ViceLarp 2.0.0-amd, build `df9a79da`
 
-**New install:** download `ViceLarp-6a25c97c.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
+**New install:** download `ViceLarp-df9a79da.zip`, unzip it over your Larp folder and start `ViceLarp.exe`.
 **Already on ViceLarp:** Tools, Updates, Check GitHub finds this build. One click downloads it, checks every file and installs it; your saves, settings and cache stay as they are.
 
 ## What's new
@@ -17,6 +17,10 @@
 **Better**
 
 - Go back keeps the older build: the one you left does not come back by itself. The next new one does.
+
+**Fixed**
+
+- Downloads (updates, mods, runtimes) could stop with "Get-FileHash is not recognized" when ViceLarp was started from PowerShell 7.
 
 ### See what your graphics card spends each frame on
 
@@ -70,8 +74,8 @@
 
 | In the zip | Built from | Source here |
 |---|---|---|
-| `ViceLarp.exe`, docs | ViceLarp `6a25c97c` | `ViceLarp-6a25c97c-source.tar.gz` |
-| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `6a25c97c` (CI) | `ViceLarp-6a25c97c-source.tar.gz` |
+| `ViceLarp.exe`, docs | ViceLarp `df9a79da` | `ViceLarp-df9a79da-source.tar.gz` |
+| `bin\larp.exe`, `bin\shader-replace\`, `extras\GG-Extras.asi`, `mods\Kerosene.asi` | ViceLarp `df9a79da` (CI) | `ViceLarp-df9a79da-source.tar.gz` |
 | `extras\mods\nocrashcam.asi` | AzaelMew/nocrashcam `cdeea371`, unchanged | `nocrashcam-cdeea371-source.tar.gz` |
 
 ViceLarp is GPL-3.0-or-later (`LICENSE.txt` in the zip; `SOURCE.txt` says where everything's source is). Kerosene with
@@ -80,6 +84,6 @@ archive. The fonts are SIL OFL.
 
 ## Check it
 
-`ViceLarp-6a25c97c.zip` SHA-256: `34277e949feec92d144377b2928df9ca02b672347a388e98e1d8bf6ab88ed35b`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
-is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-6a25c97c.zip -Algorithm SHA256`.
+`ViceLarp-df9a79da.zip` SHA-256: `7406f56e23ae44b5f4ca0db01f7112da71930d3ab5b8b5935290e2ca2f928a54`. Every file in this folder is in `SHA256SUMS.txt`; every file inside the zip
+is in its own `manifest.sha256`. In PowerShell: `Get-FileHash .\ViceLarp-df9a79da.zip -Algorithm SHA256`.
 
